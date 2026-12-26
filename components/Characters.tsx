@@ -2,16 +2,16 @@
    Every moving part carries a class (c-body, c-arm, c-eye, c-shadow, c-lines, c-spark) that
    globals.css animates in an idle loop. Origins are set in viewBox units (transform-box: view-box). */
 import type { CSSProperties, ReactNode } from "react";
+import { illus as C } from "@/lib/tokens";
 
-const INK = "#353148";
-const PINK = "#EE4D87";
-const PINK_L = "#F7A1C2";
-const GOLD = "#F5C842";
-const GOLD_D = "#D9A02B";
-const GOLD_L = "#FBE08A";
-const CREAM = "#F0ECE0";
-const WHITE = "#FFFFFF";
-const TAN = "#CBC7C2";
+/* Colours come from the design tokens (lib/tokens.ts): change them there, not here. */
+const INK = C.ink;
+const GOLD = C.gold;
+const GOLD_D = C.goldDeep;
+const GOLD_L = C.goldLight;
+const CREAM = C.paper;
+const WHITE = C.white;
+const TAN = C.shadow;
 
 const o = (x: number, y: number): CSSProperties => ({ transformOrigin: `${x}px ${y}px` });
 
@@ -23,7 +23,7 @@ function Svg({ vb, children, className = "" }: { vb: string; children: ReactNode
   );
 }
 
-function Eye({ x, y, r, look = [3, 3] }: { x: number; y: number; r: number; look?: [number, number] }) {
+export function Eye({ x, y, r, look = [3, 3] }: { x: number; y: number; r: number; look?: [number, number] }) {
   return (
     <g className="c-eye" style={o(x, y)}>
       <circle cx={x} cy={y} r={r} fill={WHITE} />
@@ -53,7 +53,7 @@ function Shoe({ x, y, r = 0 }: { x: number; y: number; r?: number }) {
   );
 }
 
-function Spark({ x, y, s = 1, d = 0 }: { x: number; y: number; s?: number; d?: number }) {
+export function Spark({ x, y, s = 1, d = 0 }: { x: number; y: number; s?: number; d?: number }) {
   return (
     <g className="c-spark" style={{ ...o(x, y), animationDelay: `${d}s` }}>
       <path transform={`translate(${x} ${y}) scale(${s})`} d="M0-12 3-3 12 0 3 3 0 12-3 3-12 0-3-3Z" fill={WHITE} strokeWidth={4} />
@@ -62,7 +62,7 @@ function Spark({ x, y, s = 1, d = 0 }: { x: number; y: number; s?: number; d?: n
 }
 
 /** Ring path with a real hole (even-odd), so whatever is behind shows through. */
-const ring = (cx: number, cy: number, R: number, r: number) =>
+export const ring = (cx: number, cy: number, R: number, r: number) =>
   `M${cx - R} ${cy}a${R} ${R} 0 1 0 ${2 * R} 0a${R} ${R} 0 1 0 ${-2 * R} 0ZM${cx - r} ${cy}a${r} ${r} 0 1 1 ${2 * r} 0a${r} ${r} 0 1 1 ${-2 * r} 0Z`;
 
 /* ---------------------------------------------------------------------------------------------
@@ -88,8 +88,8 @@ export function RingBuddy({ className }: { className?: string }) {
         <path d={ring(150, 198, 62, 40)} fill={GOLD} fillRule="evenodd" />
         <path d="M103 182q8-24 38-34" stroke={WHITE} strokeWidth={7} fill="none" />
         <g className="c-head" style={o(150, 150)}>
-          <path d="M84 84 112 50h76l28 34-66 68Z" fill={PINK} />
-          <path d="M84 84 112 50h76l28 34Z" fill={PINK_L} />
+          <path d="M84 84 112 50h76l28 34-66 68Z" fill={C.primary} />
+          <path d="M84 84 112 50h76l28 34Z" fill={C.primaryLight} />
           <path d="M112 50l20 34 18-34 18 34 20-34" fill="none" strokeWidth={4} />
           <path d="M84 84h132" strokeWidth={5} />
           <Eye x={128} y={102} r={12} look={[3, 2]} />
@@ -132,8 +132,8 @@ export function GoldBar({ className }: { className?: string }) {
         <path d="M88 140h124l28 96H60Z" fill={GOLD} />
         <path d="M80 212 95 158" stroke={WHITE} strokeWidth={6} fill="none" />
         <path d="M134 126h32" strokeWidth={4} opacity=".5" />
-        <ellipse cx="100" cy="198" rx="9" ry="6" fill={PINK_L} stroke="none" />
-        <ellipse cx="200" cy="198" rx="9" ry="6" fill={PINK_L} stroke="none" />
+        <ellipse cx="100" cy="198" rx="9" ry="6" fill={C.blush} stroke="none" />
+        <ellipse cx="200" cy="198" rx="9" ry="6" fill={C.blush} stroke="none" />
         <g className="c-eye" style={o(124, 170)}>
           <ellipse cx="124" cy="170" rx="15" ry="10" fill={WHITE} />
           <circle cx="127" cy="174" r="5" fill={INK} stroke="none" />
@@ -170,13 +170,13 @@ export function ShieldGuy({ className }: { className?: string }) {
         <path d="M54 150c-18 0-28-12-30-26" fill="none" />
         <Glove x={24} y={112} r={-20} />
         <path d={shield} fill={INK} transform="translate(12 8)" />
-        <path d={shield} fill={PINK} />
+        <path d={shield} fill={C.primary} />
         <path d="M140 46 212 72v64c0 54-32 88-72 108-40-20-72-54-72-108V72Z" fill="none" stroke={CREAM} strokeWidth={4} opacity=".55" />
         <path d="M94 100q18-10 34-2M152 98q18-8 34 2" fill="none" />
         <Eye x={112} y={130} r={20} look={[6, -5]} />
         <Eye x={168} y={130} r={20} look={[6, -5]} />
         <path d="M106 166q34 46 68 0Z" fill={INK} />
-        <path d="M122 190q18-10 36 0-8 14-18 14t-18-14Z" fill={PINK_L} stroke="none" />
+        <path d="M122 190q18-10 36 0-8 14-18 14t-18-14Z" fill={C.blush} stroke="none" />
         <Spark x={236} y={36} s={0.8} />
       </g>
     </Svg>
@@ -202,7 +202,7 @@ export function EnvelopeGuy({ className }: { className?: string }) {
         <path d="M48 96 150 172 252 96" fill="none" />
         <path d="M50 226 118 162M250 226l-68-64" fill="none" strokeWidth={5} />
         <ellipse cx="150" cy="188" rx="34" ry="22" fill={INK} />
-        <path d="M126 194q24-16 48 0-10 16-24 16t-24-16Z" fill={PINK} stroke="none" />
+        <path d="M126 194q24-16 48 0-10 16-24 16t-24-16Z" fill={C.blushDeep} stroke="none" />
         <path className="c-lines" d="M282 120l18-8M286 150h22M282 180l18 8" stroke={CREAM} strokeWidth={6} />
       </g>
     </Svg>
@@ -219,7 +219,7 @@ export function PhoneGuy({ className }: { className?: string }) {
         <path className="c-lines" d="M44 112q-14 30 0 60M26 98q-22 44 0 88M236 112q14 30 0 60M254 98q22 44 0 88" stroke={CREAM} strokeWidth={6} fill="none" />
         <rect x="66" y="40" width="148" height="244" rx="28" stroke={CREAM} strokeWidth={16} fill={CREAM} />
         <rect x="80" y="50" width="148" height="244" rx="28" fill={INK} />
-        <rect x="66" y="40" width="148" height="244" rx="28" fill={PINK} />
+        <rect x="66" y="40" width="148" height="244" rx="28" fill={C.primary} />
         <rect x="82" y="64" width="116" height="188" rx="14" fill={CREAM} />
         <path d="M122 52h36" strokeWidth={5} />
         <Eye x={118} y={130} r={17} look={[-4, 4]} />

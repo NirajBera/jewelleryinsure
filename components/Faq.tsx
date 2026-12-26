@@ -1,15 +1,14 @@
 "use client";
 import { useState } from "react";
-import { faqs } from "@/lib/site";
 import { Chevron } from "./Illus";
 
 /* jamm's FAQ accordion: big labels, pink chevron that flips 180deg, content height eases open. */
-export function Faq() {
+export function Faq({ items }: { items: [string, string][] }) {
   const [open, setOpen] = useState<Set<number>>(new Set());
   const toggle = (i: number) => setOpen((s) => { const n = new Set(s); if (n.has(i)) n.delete(i); else n.add(i); return n; });
   return (
     <div className="faq-list">
-      {faqs.map(([q, a], i) => {
+      {items.map(([q, a], i) => {
         const on = open.has(i);
         return (
           <div className={`faq-item${on ? " open" : ""}`} key={q}>

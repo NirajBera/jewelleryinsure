@@ -5,16 +5,21 @@
    - [data-scroll]     scroll-linked transforms with Webflow-style smoothing:
                        x | y | rot | w | xfit, data-from, data-to, data-unit, data-start, data-end,
                        data-trigger (closest ancestor selector), data-smooth (0..1 lerp per frame)
-   - [data-follow]     card inside [data-follow-area] that tracks the cursor (+-100px x, +-30px y)
+   - [data-follow]     card inside [data-follow-area] that tracks the cursor (+-100px x, +-30px y);
+                       data-follow="drift" is the hero photo's gentle lean (+-14px x, +-10px y)
    - [data-mag]        buttons nudge +-3px toward the cursor
    - [data-rubber]     rubber band on click: scale(1.25, .75) 250ms outQuart, then outElastic 1s
-   - [data-count]      count-up over 2s when it scrolls into view
+   - [data-count]      count-up over 2s when it scrolls into view; data-count-from sets the start (default 0),
+                       data-plain shows the number without digit grouping (for a year)
    - [data-rv]         below-the-fold content slides in from 60px (jamm's slideInBottom)
    Everything works at every screen size. With "reduce motion" on, only the static end states show.
    ============================================================================================= */
 import { useEffect } from "react";
 import Lenis from "lenis";
 import { ELASTIC, motion } from "@/lib/motion";
+import { motion as tokenMotion } from "@/lib/tokens";
+
+const M = tokenMotion.js; // motion values live in the design tokens
 
 type ScrollItem = {
   el: HTMLElement;
@@ -33,7 +38,7 @@ type ScrollItem = {
   last: string;
 };
 
-type Follower = { el: HTMLElement; area: HTMLElement; rot: number; tx: number; ty: number; x: number; y: number };
+type Follower = { el: HTMLElement; area: HTMLElement; rot: number; range: { x: number; y: number }; tx: number; ty: number; x: number; y: number };
 
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 const fmt = (n: number) => n.toLocaleString("en-IN");
@@ -52,7 +57,7 @@ export function Motion() {
     );
     if (!reduce) {
       document.querySelectorAll<HTMLElement>("[data-rv]").forEach((el) => {
-        if (el.getBoundingClientRect().top > innerHeight * 0.94) { el.classList.add("rv"); io.observe(el); }
+        if (el.getBoundingClientRect().top > innerHeight * M.revealFrom) { el.classList.add("rv"); io.observe(el); }
       });
     }
     cleanups.push(() => io.disconnect());
@@ -64,10 +69,12 @@ export function Motion() {
         countIO.unobserve(e.target);
         const el = e.target as HTMLElement;
         const to = Number(el.dataset.count);
+        const from = Number(el.dataset.countFrom ?? 0);
         const t0 = performance.now();
         const step = (t: number) => {
-          const p = Math.min(1, (t - t0) / 2000);
-          el.textContent = fmt(Math.round(to * (1 - Math.pow(1 - p, 4))));
+          const p = Math.min(1, (t - t0) / M.countMs);
+          const v = Math.round(from + (to - from) * (1 - Math.pow(1 - p, 4)));
+          el.textContent = "plain" in el.dataset ? String(v) : fmt(v);
           if (p < 1) requestAnimationFrame(step);
         };
         requestAnimationFrame(step);
@@ -75,7 +82,13 @@ export function Motion() {
       { threshold: 0.5 },
     );
     if (!reduce) {
-      document.querySelectorAll<HTMLElement>("[data-count]").forEach((el) => { el.textContent = "0"; countIO.observe(el); });
+      // After a language switch (html.lang-in) a number already on screen keeps its value instead of counting again.
+      const switched = root.classList.contains("lang-in");
+      document.querySelectorAll<HTMLElement>("[data-count]").forEach((el) => {
+        if (switched) { const r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) return; }
+        el.textContent = el.dataset.countFrom ?? "0";
+        countIO.observe(el);
+      });
     }
     cleanups.push(() => countIO.disconnect());
 
@@ -88,7 +101,7 @@ export function Motion() {
     if (reduce) return () => cleanups.forEach((f) => f());
 
     /* ---------- smooth scroll ---------- */
-    const lenis = new Lenis({ lerp: 0.1, smoothWheel: true, anchors: { offset: -10 } });
+    const lenis = new Lenis({ lerp: M.lenisLerp, smoothWheel: true, anchors: { offset: -10 } });
     motion.lenis = lenis;
     cleanups.push(() => { lenis.destroy(); motion.lenis = null; });
 
@@ -98,7 +111,8 @@ export function Motion() {
       const trig = (d.trigger ? el.closest<HTMLElement>(d.trigger) : el.parentElement) ?? el;
       return {
         el, trig, kind: d.scroll || "y",
-        from: Number(d.from ?? 0), to: Number(d.to ?? 0), unit: d.unit ?? "px",
+        // xfit: from and to are fractions of the overflow (0 = start, 1 = slid all the way left); default 0 to 1
+        from: Number(d.from ?? 0), to: Number(d.to ?? (d.scroll === "xfit" ? 1 : 0)), unit: d.unit ?? "px",
         start: Number(d.start ?? 0), end: Number(d.end ?? 1), smooth: Number(d.smooth ?? 0.1),
         top: 0, h: 0, span: 0, cur: -1, last: "",
       };
@@ -113,7 +127,7 @@ export function Motion() {
         const r = it.trig.getBoundingClientRect();
         it.top = r.top + sy;
         it.h = r.height;
-        if (it.kind === "xfit") it.span = Math.max(0, it.el.scrollWidth - it.trig.clientWidth);
+        if (it.kind === "xfit") it.span = Math.max(0, it.el.scrollWidth - (it.el.parentElement ?? it.trig).clientWidth); // overflow past its clip box
       }
     };
     measure();
@@ -138,21 +152,24 @@ export function Motion() {
       else it.el.style.transform = s;
     };
 
-    /* ---------- cursor followers (cover cards) ---------- */
+    /* ---------- cursor followers (cover cards, hero photo) ---------- */
     const followers: Follower[] = [];
     document.querySelectorAll<HTMLElement>("[data-follow]").forEach((el) => {
       const area = el.closest<HTMLElement>("[data-follow-area]");
       if (!area) return;
-      const f: Follower = { el, area, rot: Number(el.dataset.rot ?? -12), tx: 0, ty: 0, x: 0, y: 0 };
+      const drift = el.dataset.follow === "drift";
+      const f: Follower = { el, area, rot: Number(el.dataset.rot ?? -12), range: drift ? M.drift : M.follow, tx: 0, ty: 0, x: 0, y: 0 };
       followers.push(f);
       const move = (e: PointerEvent) => {
         if (e.pointerType !== "mouse") return;
         const r = area.getBoundingClientRect();
-        f.tx = -100 + 200 * clamp01((e.clientX - r.left) / r.width);
-        f.ty = -30 + 60 * clamp01((e.clientY - r.top) / r.height);
+        f.tx = f.range.x * (2 * clamp01((e.clientX - r.left) / r.width) - 1);
+        f.ty = f.range.y * (2 * clamp01((e.clientY - r.top) / r.height) - 1);
       };
+      const leave = () => { if (drift) { f.tx = 0; f.ty = 0; } }; // the photo settles back; cover cards just fade
       area.addEventListener("pointermove", move);
-      cleanups.push(() => area.removeEventListener("pointermove", move));
+      area.addEventListener("pointerleave", leave);
+      cleanups.push(() => { area.removeEventListener("pointermove", move); area.removeEventListener("pointerleave", leave); });
     });
 
     /* ---------- magnetic buttons ---------- */
@@ -160,8 +177,8 @@ export function Motion() {
       const move = (e: PointerEvent) => {
         if (e.pointerType !== "mouse") return;
         const r = el.getBoundingClientRect();
-        const x = -3 + 6 * clamp01((e.clientX - r.left) / r.width);
-        const y = -3 + 6 * clamp01((e.clientY - r.top) / r.height);
+        const x = M.magnet * (2 * clamp01((e.clientX - r.left) / r.width) - 1);
+        const y = M.magnet * (2 * clamp01((e.clientY - r.top) / r.height) - 1);
         el.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0)`;
       };
       const leave = () => { el.style.transform = ""; };
@@ -171,16 +188,17 @@ export function Motion() {
     });
 
     /* ---------- rubber band on click ---------- */
+    const squash = `scale(${M.rubber.scaleX}, ${M.rubber.scaleY})`;
     document.querySelectorAll<HTMLElement>("[data-rubber]").forEach((el) => {
       let busy = false;
       const click = async () => {
         if (busy) return;
         busy = true;
         try {
-          await el.animate([{ transform: "scale(1, 1)" }, { transform: "scale(1.25, 0.75)" }], { duration: 250, easing: "cubic-bezier(.25,1,.5,1)", fill: "forwards" }).finished;
+          await el.animate([{ transform: "scale(1, 1)" }, { transform: squash }], { duration: M.rubber.squashMs, easing: tokenMotion.ease.out, fill: "forwards" }).finished;
           let easing = ELASTIC;
           if (!CSS.supports("transition-timing-function", ELASTIC)) easing = "cubic-bezier(.34,1.56,.64,1)";
-          await el.animate([{ transform: "scale(1.25, 0.75)" }, { transform: "scale(1, 1)" }], { duration: 1000, easing, fill: "forwards" }).finished;
+          await el.animate([{ transform: squash }, { transform: "scale(1, 1)" }], { duration: M.rubber.settleMs, easing, fill: "forwards" }).finished;
         } catch { /* interrupted */ }
         el.getAnimations().forEach((a) => a.cancel());
         busy = false;
@@ -204,11 +222,11 @@ export function Motion() {
           it.cur += (q - it.cur) * it.smooth;
           if (Math.abs(q - it.cur) < 0.0004) it.cur = q;
         }
-        apply(it, it.kind === "xfit" ? it.cur : it.from + (it.to - it.from) * it.cur);
+        apply(it, it.from + (it.to - it.from) * it.cur);
       }
       for (const f of followers) {
-        f.x += (f.tx - f.x) * 0.08;
-        f.y += (f.ty - f.y) * 0.08;
+        f.x += (f.tx - f.x) * M.follow.lerp;
+        f.y += (f.ty - f.y) * M.follow.lerp;
         f.el.style.transform = `translate3d(${f.x.toFixed(1)}px,${f.y.toFixed(1)}px,0) rotate(${f.rot}deg)`;
       }
       raf = requestAnimationFrame(tick);

@@ -1,8 +1,10 @@
+import type { Tone } from "./tokens";
 /* ==========================================================================
-   JEWELLERY INSURE: everything you are likely to edit lives in this file.
-   Business details, numbers, covers, claims and FAQs.
-   Content comes from the current jewelleryinsure.com, its photos and the
-   achievement figures on that site (17 / 5700 / 1000+ / 578+).
+   JEWELLERY INSURE: business details, plus the parts of the page that are the
+   same in every language: numbers, photos, logos and which illustration goes
+   where. Every word on the page lives in lib/content/en.ts and hi.ts.
+   Sources: the current jewelleryinsure.com (photos, the 17 / 5700 / 1000+ /
+   578+ figures), the client's Harsh Vora storybook (chapters 1 and 2) and the client's brochure (chapter 3).
    ========================================================================== */
 
 export const site = {
@@ -11,19 +13,15 @@ export const site = {
   owner: "Bhavisha Harshvardhan Vora",
   legalName: "Bhavisha Harshvardhan Vora Jewellery Insurance",
   agent: "Harsh Vora",
-  agentRole: "CEO, Jewellery Insure",
-  tagline: "Ab har jewellery hogi insured.",
   phoneLabel: "+91 93289 44375",
   phone: "+919328944375",
   whatsapp: "919328944375", // country code + number, digits only
-  whatsappText: "Hello Jewellery Insure, I'd like a quote for a Jewellers Block Policy.",
-  email: "info@jewelleryinsure.com",
-  address: ["Madhav Vrund Apartment, Flat No. 402", "Shroff Road, Opp. New Collector Office", "Rajkot, Gujarat 360 001"],
+  email: "mail2harshvora@yahoo.com",
+  address: ["4th Floor, Madhav Vrund Appt.,", "B/h New Collector's Office,", "Shroff Road,", "Rajkot – 360 001, Gujarat, India."], // one entry per printed line; the last is the city line
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=Madhav+Vrund+Apartment+Shroff+Road+Rajkot",
-  hours: "Mon to Sat, 9 am to 7 pm",
   gstin: "", // add the GSTIN here and it shows in the footer
+  since: 2002, // in the insurance industry since (client storybook, chapter 5's badge)
   social: [] as { name: string; url: string }[], // e.g. { name: "Instagram", url: "https://www.instagram.com/..." }
-  insurers: ["IFFCO-TOKIO", "ICICI Lombard"], // shown on the client's own artwork (gold-insurers.webp)
 };
 
 export const img = {
@@ -32,46 +30,148 @@ export const img = {
   banner: "/images/banner.webp",
 };
 
-export const nav = [
-  { href: "#cover", label: "Cover" },
-  { href: "#claims", label: "Claims" },
-  { href: "#about", label: "About" },
-  { href: "#faq", label: "FAQ" },
+/* Section links in the nav. Their words: ui.nav in the language files. "Cover" goes to chapter 3, the policy's 20 sections. */
+export const navLinks = [
+  { href: "#chapter-3", key: "cover" },
+  { href: "#claims", key: "claims" },
+  { href: "#about", key: "about" },
+  { href: "#faq", key: "faq" },
+] as const;
+
+/* The four figures from the "Our Excellent Achievements" block on the current site. Labels: `stats` in the language files. */
+export const stats = [
+  { value: 17, suffix: "" },
+  { value: 5700, suffix: "" },
+  { value: 1000, suffix: "+" },
+  { value: 578, suffix: "+" },
 ];
 
-/* The four figures from the "Our Excellent Achievements" block on the current site. */
-export const stats = [
-  { value: 17, suffix: "", label: "Years in jewellery insurance" },
-  { value: 5700, suffix: "", label: "Jewellers insured across India" },
-  { value: 1000, suffix: "+", label: "Jewellers in Uttar Pradesh" },
-  { value: 578, suffix: "+", label: "Jewellers' claims settled" },
+/* Insurance partners. The two marked main sit still in the slim grey card; the rest loop in
+   the logo row beside it, in this order. Logos are single-colour masks in public/images/partners/
+   (transparent WebP: only the shape is used), so CSS draws them in the theme colours.
+   ar = the file's width / height. weight evens out logos that look heavier or lighter (1 = normal).
+   New logo: see "Partner logos" in the README. */
+export type Partner = { id: string; name: string; logo: string; ar: number; weight?: number; main?: boolean };
+export const partners: Partner[] = [
+  { id: "indusind", name: "IndusInd General Insurance, formerly Reliance General Insurance", logo: "/images/partners/indusind.webp", ar: 2.813, main: true },
+  { id: "icici-lombard", name: "ICICI Lombard General Insurance", logo: "/images/partners/icici-lombard.webp", ar: 3.495, main: true },
+  { id: "zurich-kotak", name: "Zurich Kotak General Insurance", logo: "/images/partners/zurich-kotak.webp", ar: 5.161 },
+  { id: "universal-sompo", name: "Universal Sompo General Insurance", logo: "/images/partners/universal-sompo.webp", ar: 4.615 },
+  { id: "chola-ms", name: "Chola MS General Insurance", logo: "/images/partners/chola-ms.webp", ar: 3.692 },
+  { id: "royal-sundaram", name: "Royal Sundaram General Insurance", logo: "/images/partners/royal-sundaram.webp", ar: 3.288, weight: 1.06 },
+  { id: "iffco-tokio", name: "IFFCO-TOKIO General Insurance", logo: "/images/partners/iffco-tokio.webp", ar: 1.708, weight: 0.96 },
+  { id: "sbi-general", name: "SBI General Insurance", logo: "/images/partners/sbi-general.webp", ar: 3.31, weight: 0.92 },
+  { id: "bajaj-general", name: "Bajaj General Insurance", logo: "/images/partners/bajaj-general.webp", ar: 2.288, weight: 0.9 },
+  { id: "digit", name: "Go Digit General Insurance", logo: "/images/partners/digit.webp", ar: 1.925, weight: 0.84 },
 ];
 
 export type CoverId = "showroom" | "courier" | "travel" | "fidelity" | "artisan" | "cash";
 
-/* The six sections of the Jewellers Block Policy, as listed on the current site. */
-export const covers: { id: CoverId; name: string; short: string; text: string; tone: Tone }[] = [
-  { id: "showroom", name: "Showroom Stock", short: "Showroom", text: "Everything inside your showroom: stock on display, in the counters and in the safe.", tone: "yellow" },
-  { id: "courier", name: "Courier Insurance", short: "Courier", text: "Parcels you send or receive through courier, covered while they're on the move.", tone: "pink" },
-  { id: "travel", name: "Travelling Stock", short: "Travelling", text: "Stock you or your staff carry to clients and buyers, covered if it's robbed or stolen on the way.", tone: "lime" },
-  { id: "fidelity", name: "Fidelity Guarantee", short: "Fidelity", text: "Protection when an employee betrays your trust and takes stock or money.", tone: "blue" },
-  { id: "artisan", name: "Artisan Stock", short: "Artisan", text: "Gold, silver and stones held by your artisans (karigars) while they work on your orders.", tone: "yellow" },
-  { id: "cash", name: "Cash in Transit", short: "Cash", text: "Cash you move for the business, covered while it's being carried.", tone: "pink" },
+/* The six sections of the Jewellers Block Policy, as listed on the current site. Names and text: `covers` in the language files. */
+export const covers: { id: CoverId; tone: Tone }[] = [
+  { id: "showroom", tone: "gold" },
+  { id: "courier", tone: "emerald" },
+  { id: "travel", tone: "sage" },
+  { id: "fidelity", tone: "champagne" },
+  { id: "artisan", tone: "gold" },
+  { id: "cash", tone: "emerald" },
 ];
 
-export type Tone = "yellow" | "pink" | "blue" | "lime" | "grey";
+/* Illustrations the chapters use (components/Illus.tsx, artIllus). */
+export type ArtId = "showroom" | "courier" | "travel" | "fidelity" | "artisan" | "cash" | "vault" | "loupe" | "policy";
 
-/* "And a whole lot more": what a Jewellers Block Policy can typically include. */
-export const alsoCovered = [
-  ["Burglary & house-breaking", "Theft", "Robbery & hold-up", "Fire & lightning", "Riot & strike", "Malicious damage"],
-  ["Stock on display", "Stock in the safe", "Registered post parcels", "Courier & angadia", "Air freight", "Goods sent on approval"],
-  ["Stock with karigars", "Stock with brokers", "Stock at exhibitions", "Stock with salesmen", "Staff dishonesty", "Cash in transit"],
+/* Chapter 1: the eight places a jeweller's business needs attention. Words: chapter1.items, same order. */
+export const chapterOneArt: { art: ArtId; tone: Tone }[] = [
+  { art: "showroom", tone: "gold" },
+  { art: "vault", tone: "emerald" },
+  { art: "loupe", tone: "sage" },
+  { art: "travel", tone: "champagne" },
+  { art: "artisan", tone: "champagne" },
+  { art: "courier", tone: "sage" },
+  { art: "fidelity", tone: "emerald" },
+  { art: "cash", tone: "gold" },
 ];
 
+/* Chapter 2: what the policy's sections look after, branching from the one policy. Words: chapter2.areas, same order. */
+export const chapterTwoArt: { art: ArtId; tone: Tone }[] = [
+  { art: "showroom", tone: "gold" },
+  { art: "travel", tone: "sage" },
+  { art: "artisan", tone: "champagne" },
+  { art: "fidelity", tone: "emerald" },
+  { art: "cash", tone: "stone" },
+];
+
+/* Chapter 3: the 20 sections of the Jewellers Block Policy, in the order of the client's brochure
+   ("Final Brochure", pages 3 to 8). icon: components/PolicyIcons.tsx. tone: the band colour, cycling through the
+   "why" tones so no two neighbours match. video: the Google Drive file id behind the brochure's "Play" button
+   for that section (10 and 11 share one video in the brochure). Words: chapter3.items, same order. */
+export type PolicyIconId =
+  | "store" | "pocket" | "briefcase" | "hammer" | "parcel" | "badge" | "cashMove" | "safe" | "counter" | "booth"
+  | "stall" | "people" | "cctv" | "glass" | "sign" | "gear" | "scale" | "factory" | "helmet" | "building"
+  | "trend" | "safeOut" | "renew" | "docs" | "secure" // the risks after Sethji's story
+  | "crates" | "casting" | "hallmark" | "diamond" | "franchise"; // chapter 4
+export const chapterThree: { icon: PolicyIconId; tone: Tone; video?: string }[] = [
+  { icon: "store", tone: "gold", video: "1N6-_reRVVaFcT369_DSigYIjOtYBvUKP" }, // 1 stock in premises
+  { icon: "pocket", tone: "sage", video: "1H5UZAYyROkQouVDbHUYO-tdk49D0JypF" }, // 2 shoplifting
+  { icon: "briefcase", tone: "champagne", video: "1D3o1iUksMWu62L2JLtFww8aGMPAIAa19" }, // 3 travelling stock
+  { icon: "hammer", tone: "emerald", video: "1ghui1VkyIp0LBlLoovbu7cdNnnAMmgDW" }, // 4 karigar
+  { icon: "parcel", tone: "stone", video: "16JALIrhBXzSE-rJzyGnu8Ewqx5sqNJ0h" }, // 5 angadia / logistics / couriers
+  { icon: "badge", tone: "gold", video: "1EOiXSHVeOE4OJttGVMHiWiYgCjqDlRcn" }, // 6 fidelity guarantee
+  { icon: "cashMove", tone: "sage", video: "1r6vnzpZ0uFW62dAUm_HKtPpZp4xeThuV" }, // 7 cash in transit
+  { icon: "safe", tone: "champagne", video: "1IRnVp4eWEkKYcISiPSCtyeK-qXRvpqr4" }, // 8 cash in premises
+  { icon: "counter", tone: "emerald", video: "1crV6etWCcNSnLljO9sKbXhINWVjyvkyM" }, // 9 furniture & fixtures
+  { icon: "booth", tone: "stone", video: "1rfbHg0rHjic4oFTm0z4sZZPVOin_-Szx" }, // 10 exhibition with IIJS
+  { icon: "stall", tone: "gold", video: "1rfbHg0rHjic4oFTm0z4sZZPVOin_-Szx" }, // 11 exhibition without IIJS
+  { icon: "people", tone: "sage", video: "1Pat5x5frkCsHM9e3c2hD4cz82W_KfsAH" }, // 12 public liability
+  { icon: "cctv", tone: "champagne", video: "13qhQZ71uDLAV3xUfrnizmqPOggR5YwIp" }, // 13 electronic equipment
+  { icon: "glass", tone: "emerald", video: "1NILuODNjXdjSH2Q_7RNhQ4QO1KJsvTdL" }, // 14 fixed plate glass
+  { icon: "sign", tone: "stone", video: "1-5HMEn-AcyPhTTCU6HJKKuutZ0at1xBr" }, // 15 neon sign board
+  { icon: "gear", tone: "gold", video: "1NMBkEpZC4U5mDM-cnPJIVGndr-OPojvL" }, // 16 machinery breakdown
+  { icon: "scale", tone: "sage", video: "1JxpZqRMT-VIskrQdApmwMiM4l_0tb3Eu" }, // 17 professional indemnity
+  { icon: "factory", tone: "champagne", video: "1YcpXeqvYOITFAZR712pIthOQdjxsBsDE" }, // 18 plant & machinery
+  { icon: "helmet", tone: "emerald", video: "1Ndz1NM9bI7-4PLauAQnv5wC8kXQxBwKe" }, // 19 workmen's compensation
+  { icon: "building", tone: "stone", video: "1P6-hy3Ucd9BDamK4LSOGKzZjN4IDC10i" }, // 20 building
+];
+/* Sethji's story (after chapter 3): the background of each of its five panels. Words: sethji.panels; scenes:
+   components/StoryArt.tsx, same order. The last, the lesson, is the emerald one. */
+export const sethjiTones: Tone[] = ["gold", "sage", "champagne", "stone", "emerald"];
+/* The risks (after Sethji's story): an icon (components/PolicyIcons.tsx) and a tile colour for each. Words:
+   risks.items, same order. */
+export const riskArt: { icon: PolicyIconId; tone: Tone }[] = [
+  { icon: "trend", tone: "gold" }, // rising gold and silver prices
+  { icon: "safeOut", tone: "sage" }, // out-of-safe stock
+  { icon: "renew", tone: "champagne" }, // renewal
+  { icon: "docs", tone: "emerald" }, // claim documents
+  { icon: "secure", tone: "stone" }, // security
+];
+/* Chapter 4: the eight kinds of jewellery business Harsh protects (client storybook). icon:
+   components/PolicyIcons.tsx; tone: the colour blob behind it, as in the "why" grid. Words: chapter4.items, same
+   order. */
+export const chapterFourArt: { icon: PolicyIconId; tone: Tone }[] = [
+  { icon: "store", tone: "gold" }, // retail jewellery showrooms
+  { icon: "crates", tone: "sage" }, // wholesalers
+  { icon: "factory", tone: "champagne" }, // manufacturers
+  { icon: "casting", tone: "emerald" }, // gold casting units
+  { icon: "hallmark", tone: "stone" }, // hallmarking centres
+  { icon: "diamond", tone: "gold" }, // diamond traders
+  { icon: "franchise", tone: "emerald" }, // franchise owners
+  { icon: "booth", tone: "sage" }, // exhibitors
+];
+
+/* A Google Drive video: its player (shown in the details dialog) and its page on Drive. The file must be shared
+   as "Anyone with the link". */
+export const driveVideo = (id: string) => ({
+  embed: `https://drive.google.com/file/d/${id}/preview`,
+  page: `https://drive.google.com/file/d/${id}/view`,
+});
+
+export type { Tone } from "./tokens";
+
+/* The three steps. Words: steps.items, same order. */
 export const steps = [
-  { n: "01", illus: "chat", title: "Tell us", text: "How your business holds and moves stock: showroom, safe, couriers, karigars. A short call is enough to start." },
-  { n: "02", illus: "policy", title: "We place it", text: "We match a Jewellers Block Policy to your risks and walk you through every cover and exclusion before you sign." },
-  { n: "03", illus: "claim", title: "We stand by you", text: "If something goes wrong, call us first. We tell you what to collect and follow your claim through to settlement." },
+  { n: "01", illus: "chat" },
+  { n: "02", illus: "policy" },
+  { n: "03", illus: "claim" },
 ] as const;
 
 /* Claim handover photos from the current site (frames cropped, same order as the old site). */
@@ -84,76 +184,18 @@ export const claims = [
   { name: "S. R. Patel", city: "Rajkot", img: "/images/claim-6.webp" },
 ];
 
-/* "Why us": the four strengths on the current site plus what sets the agency apart. */
-export const why: { title: string; text: string; illus: "loupe" | "calendar" | "cheque" | "vault" | "chart" | "phone" | "pin" | "shield"; tone: Tone }[] = [
-  { title: "Practical trade experience", text: "The one agent with real jewellery-business experience. We set up cover the way jewellers work.", illus: "loupe", tone: "yellow" },
-  { title: "17 years, one focus", text: "Jewellery insurance is all we do, for jewellers across India.", illus: "calendar", tone: "blue" },
-  { title: "Claims that come through", text: "578+ claims settled. We tell you what to collect and chase the insurer for you.", illus: "cheque", tone: "lime" },
-  { title: "Security for your wealth", text: "Stock, cash and staff risks under one policy, so nothing falls between the gaps.", illus: "vault", tone: "pink" },
-  { title: "Business planning", text: "Proactive advice as you grow: new branches, exhibitions, higher stock.", illus: "chart", tone: "grey" },
-  { title: "Support that picks up", text: "Our specialised staff answer the phone and give you straight answers.", illus: "phone", tone: "lime" },
-  { title: "Office in Rajkot", text: "Walk into our Shroff Road office, Monday to Saturday, 9 am to 7 pm.", illus: "pin", tone: "yellow" },
-  { title: "Trusted insurers", text: "Policies placed with leading general insurers, including IFFCO-TOKIO and ICICI Lombard.", illus: "shield", tone: "blue" },
+/* "Why us": the four strengths on the current site plus what sets the agency apart. Words: why.items, same order. */
+export const why: { illus: "loupe" | "calendar" | "cheque" | "vault" | "chart" | "phone" | "pin" | "shield"; tone: Tone }[] = [
+  { illus: "loupe", tone: "gold" },
+  { illus: "calendar", tone: "champagne" },
+  { illus: "cheque", tone: "sage" },
+  { illus: "vault", tone: "emerald" },
+  { illus: "chart", tone: "stone" },
+  { illus: "phone", tone: "sage" },
+  { illus: "pin", tone: "gold" },
+  { illus: "shield", tone: "champagne" },
 ];
 
-export const strengths = ["Jewellery insurance service", "Business planning for clients", "Security for your business", "Customer support that picks up"];
-
-/* Claim help: what to do in the first hours after a loss. General guidance; the client should check the wording. */
-export const claimHelp = [
-  {
-    id: "burglary",
-    tab: "Burglary",
-    title: "Theft or burglary at the showroom",
-    now: ["Call us, then inform the police straight away", "Don't move or clean anything until it's recorded", "Write down what's missing while it's fresh"],
-    keep: ["FIR copy", "Stock register and purchase bills", "CCTV footage", "List of missing items with weights"],
-  },
-  {
-    id: "transit",
-    tab: "In transit",
-    title: "Courier parcel or travelling stock lost",
-    now: ["Call us as soon as you know", "Tell the courier in writing, and the police for a robbery", "Keep every message and receipt about the parcel"],
-    keep: ["Courier docket or receipt", "Invoice or memo for the goods", "FIR copy for robbery or theft", "Who carried the stock, and the route"],
-  },
-  {
-    id: "staff",
-    tab: "Staff fraud",
-    title: "An employee took stock or money",
-    now: ["Call us the day you find the shortfall", "Secure your records and stop further access", "File a police complaint where needed"],
-    keep: ["Stock records that show the shortfall", "Employee details and joining records", "Police complaint copy", "Any CCTV or messages that help"],
-  },
-];
-
-/* Big statements for the slider. These are the brand's own lines, not customer reviews. */
-export const statements = [
-  "Ab har jewellery hogi insured.",
-  "We provide security for your wealth safety.",
-  "When a jeweller faces a loss, every minute counts.",
-  "One policy. Showroom, transit, staff and karigars.",
-];
-
-export const compare = {
-  cols: ["Online portals", "General agents"],
-  rows: [
-    { label: "Knows the jewellery trade", us: "17 years", a: false, b: "Sometimes" },
-    { label: "All six risks in one policy", us: true, a: "Rarely", b: "Varies" },
-    { label: "Office you can walk into", us: "Rajkot", a: false, b: "Varies" },
-    { label: "Help on the day of a loss", us: "In person", a: "Call centre", b: "Varies" },
-    { label: "Claim follow-up with insurer", us: "We do it", a: "You do it", b: "Varies" },
-    { label: "Advice as your business grows", us: true, a: false, b: "Sometimes" },
-  ] as { label: string; us: boolean | string; a: boolean | string; b: boolean | string }[],
-};
-
-export const faqs: [string, string][] = [
-  ["What is a Jewellers Block Policy?", "A single insurance policy made for jewellers. It covers your stock in the showroom and outside it: in transit, with staff and with artisans, plus cash in transit and employee fidelity, depending on the sections you choose."],
-  ["Who should take one?", "Jewellery showrooms, wholesalers, manufacturers and traders: anyone who holds gold, silver, diamonds or stones as business stock."],
-  ["Can I cover only some risks?", "Yes. Showroom stock is the core of the policy, and sections like courier, travelling stock, fidelity, artisan stock and cash in transit are added to match how your business works. We'll suggest what fits."],
-  ["Is stock with my karigar covered?", "Yes, with the Artisan Stock section. Gold and stones you hand to artisans for work can be insured while they are with them."],
-  ["Are courier parcels covered?", "With the Courier section, parcels you send or receive through courier can be covered while they're in transit."],
-  ["What if an employee steals?", "The Fidelity Guarantee section covers losses caused by an employee's dishonesty, as set out in your policy."],
-  ["What should I do first after a loss?", "Call us straight away, and inform the police if there's theft or robbery. Don't move anything until it's recorded. We'll tell you exactly which documents to collect."],
-  ["How is the premium worked out?", "It depends on your stock value, the sections you choose, your security set-up and the insurer. Share a few details and we'll come back with a quote."],
-  ["Do you only insure jewellers in Rajkot?", "No. Our office is in Rajkot, and we insure jewellers across India, including more than 1,000 in Uttar Pradesh."],
-];
-
-export const waLink = (text: string = site.whatsappText) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
+/* WhatsApp link with a ready-written message (each language file has its own wording). */
+export const waLink = (text: string) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 export const telLink = `tel:${site.phone}`;
