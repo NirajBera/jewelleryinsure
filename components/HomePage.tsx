@@ -90,7 +90,7 @@ export function HomePage({ lang }: { lang: Lang }) {
             </div>
             <figure className="hero-photo">
               <div className="hero-frame" data-follow="drift" data-rot="0">
-                <img src={img.harsh} alt={t.hero.photoAlt} width={640} height={640} fetchPriority="high" decoding="async" />
+                <img src={img.harsh} alt={t.hero.photoAlt} width={640} height={640} fetchPriority="high" decoding="sync" />
               </div>
               <figcaption className="hero-tag">
                 <Diamond />
@@ -299,10 +299,10 @@ export function HomePage({ lang }: { lang: Lang }) {
             <div className="container">
               <div className="strips-in">
                 {[claims.slice(0, 3), claims.slice(3)].map((row, r) => (
-                  <div className="strip" key={r} data-scroll="xfit" data-from={r ? "1" : "0"} data-to={r ? "0" : "1"} data-start="0.15" data-end="0.85" data-trigger=".strips">
+                  <div className="strip" key={r} suppressHydrationWarning data-scroll="xfit" data-from={r ? "1" : "0"} data-to={r ? "0" : "1"} data-start="0.15" data-end="0.85" data-trigger=".strips">
                     {row.map((c) => (
                       <figure className="strip-item" key={c.img}>
-                        <img src={c.img} alt={fill(t.claims.alt, { name: c.name, city: city(c.city) })} width={480} height={323} loading="lazy" decoding="async" />
+                        <img src={c.img} alt={fill(t.claims.alt, { name: c.name, city: city(c.city) })} width={480} height={323} loading="lazy" decoding="sync" />
                         <figcaption><Diamond />{fill(t.claims.caption, { name: c.name, city: city(c.city) })}</figcaption>
                       </figure>
                     ))}
@@ -310,7 +310,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                 ))}
               </div>
               <div className="strip-meta">
-                <div className="bar-wrap"><div className="bar" data-scroll="w" data-from="10" data-to="100" data-start="0.15" data-end="0.85" data-trigger=".strips" /></div>
+                <div className="bar-wrap"><div className="bar" suppressHydrationWarning data-scroll="w" data-from="10" data-to="100" data-start="0.15" data-end="0.85" data-trigger=".strips" /></div>
               </div>
             </div>
           </div>
@@ -320,8 +320,8 @@ export function HomePage({ lang }: { lang: Lang }) {
         <section className="sec about-sec" id="about" aria-labelledby="about-t">
           <div className="container about">
             <div className="about-pics" data-rv>
-              <figure className="about-main"><img src={img.harsh} alt={t.about.mainAlt} width={640} height={640} loading="lazy" decoding="async" /></figure>
-              <figure className="about-sub"><img src={img.gold} alt={t.about.subAlt} width={879} height={867} loading="lazy" decoding="async" /></figure>
+              <figure className="about-main"><img src={img.harsh} alt={t.about.mainAlt} width={640} height={640} loading="lazy" decoding="sync" /></figure>
+              <figure className="about-sub"><img src={img.gold} alt={t.about.subAlt} width={879} height={867} loading="lazy" decoding="sync" /></figure>
               <p className="about-sticker"><b>{t.ui.agent}</b><span>{t.about.role}</span></p>
             </div>
             <div className="about-txt" data-rv="2">
@@ -385,10 +385,10 @@ export function HomePage({ lang }: { lang: Lang }) {
       {/* ================= CLOSING CTA + FOOTER (jamm's dark CTA) ================= */}
       <footer className="cta on-dark" aria-labelledby="cta-t">
         <div className="cta-art cta-art-l" aria-hidden="true">
-          <div data-scroll="rot" data-from="50" data-to="0" data-end="0.72" data-trigger=".cta"><EnvelopeGuy /></div>
+          <div suppressHydrationWarning data-scroll="rot" data-from="50" data-to="0" data-end="0.72" data-trigger=".cta"><EnvelopeGuy /></div>
         </div>
         <div className="cta-art cta-art-r" aria-hidden="true">
-          <div data-scroll="x" data-from="-100" data-to="0" data-end="0.72" data-trigger=".cta"><PhoneGuy /></div>
+          <div suppressHydrationWarning data-scroll="x" data-from="-100" data-to="0" data-end="0.72" data-trigger=".cta"><PhoneGuy /></div>
         </div>
         <div className="container cta-in">
           <h2 className="h2" id="cta-t">{t.cta.title}</h2>

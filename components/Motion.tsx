@@ -49,6 +49,8 @@ export function Motion() {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const cleanups: (() => void)[] = [];
     root.classList.add("js");
+    // Just switched language (lib/lang-place.ts): whatever is on screen stays as it is, nothing plays again.
+    const switched = root.classList.contains("lang-in");
 
     /* ---------- reveals: only content that starts below the fold is hidden, so nothing flashes ---------- */
     const io = new IntersectionObserver(
@@ -56,8 +58,9 @@ export function Motion() {
       { rootMargin: "0px 0px -6% 0px" },
     );
     if (!reduce) {
+      const fold = innerHeight * (switched ? 1 : M.revealFrom);
       document.querySelectorAll<HTMLElement>("[data-rv]").forEach((el) => {
-        if (el.getBoundingClientRect().top > innerHeight * M.revealFrom) { el.classList.add("rv"); io.observe(el); }
+        if (el.getBoundingClientRect().top > fold) { el.classList.add("rv"); io.observe(el); }
       });
     }
     cleanups.push(() => io.disconnect());
@@ -82,8 +85,6 @@ export function Motion() {
       { threshold: 0.5 },
     );
     if (!reduce) {
-      // After a language switch (html.lang-in) a number already on screen keeps its value instead of counting again.
-      const switched = root.classList.contains("lang-in");
       document.querySelectorAll<HTMLElement>("[data-count]").forEach((el) => {
         if (switched) { const r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) return; }
         el.textContent = el.dataset.countFrom ?? "0";

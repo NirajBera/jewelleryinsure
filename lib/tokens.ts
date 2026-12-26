@@ -178,7 +178,7 @@ export const illus = {
 };
 
 /* ---------- 4. Type ---------- */
-/* Fonts are loaded in app/root-shell.tsx (fontsource). To change a font, install it, change that import
+/* Fonts are loaded in app/fonts.ts (fontsource). To change a font, install it, change its two lines there
    and the family name here. */
 export const font = {
   display: `"Gabarito Variable", "Gabarito", ui-sans-serif, system-ui, sans-serif`,
@@ -187,7 +187,7 @@ export const font = {
 
 /* Hindi page (/hi/). Devanagari letters come from Noto Sans Devanagari, listed after the brand fonts so English
    words (Jewellery Insure, insurer names, numbers) keep Gabarito and Instrument Sans. Only the Hindi page lists
-   it, so the English page never downloads it.
+   it: the English page just fetches it quietly for later (app/root-shell.tsx).
    Devanagari carries marks above and below each line and joins its letters along a top bar, so every type role
    gets more line height there and no letter spacing (spacing breaks the bar). Roles not listed keep their own. */
 export const fontDeva = `"Noto Sans Devanagari Variable", "Noto Sans Devanagari"`;

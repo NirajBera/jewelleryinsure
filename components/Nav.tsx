@@ -1,9 +1,11 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { navLinks, site, telLink, waLink } from "@/lib/site";
-import { fill, langInfo, langPosKey, langs, type Lang } from "@/lib/lang";
+import { fill, langInfo, langs, type Lang } from "@/lib/lang";
+import { savePlace } from "@/lib/lang-place";
 import type { Content } from "@/lib/content/types";
 import { motion } from "@/lib/motion";
+import { motion as tokenMotion } from "@/lib/tokens";
 import { Diamond, WhatsApp } from "./Illus";
 import { Btn } from "./Btn";
 
@@ -25,35 +27,28 @@ function hereHash() {
   return id && id !== "top" ? `#${id}` : "";
 }
 
-/* Remembers where the page is scrolled to as "which section, and how far through it". Both languages have the
-   same sections but not the same heights, so this lets the other page open at the very same spot. */
-function savePlace() {
-  let i = -1, f = 0;
-  document.querySelectorAll<HTMLElement>("section").forEach((s, k) => {
-    const r = s.getBoundingClientRect();
-    if (r.top <= 1 && r.height > 0) { i = k; f = -r.top / r.height; }
-  });
-  sessionStorage.setItem(langPosKey, JSON.stringify({ i, f, y: scrollY, t: Date.now() }));
-}
-
 /* The switch keeps your place only between the two home pages (/ and /hi/), which share their sections. */
 const flat = (p: string) => p.replace(/\/+$/, "") || "/";
 const onHome = () => langs.some((l) => flat(langInfo[l].path) === flat(location.pathname));
 
 /* English | हिन्दी. Each language is its own page (/ and /hi/), so the other option is a plain link. On a normal
-   click the knob starts sliding across at once, your place is saved, and the other page opens right there: where
-   the browser supports it the old page fades into the new one while the knob finishes its slide (the CSS is
-   under "language switch" in globals.css). A new-tab click just opens the other page.
+   click the knob slides across first. Then the other page opens at the same place on the page, already in its own
+   fonts, and where the browser supports it the old text melts into the new (the CSS is under "language switch" in
+   globals.css). A new-tab click just opens the other page.
    data-on says which language the knob sits on. React only ever writes this page's language there, so the click
    can move it by hand without a re-render putting it back. */
 export function LangSwitch({ lang, label }: { lang: Lang; label: string }) {
   const box = useRef<HTMLDivElement>(null);
   const timer = useRef(0);
+  const leaving = useRef(false);
 
-  // Leaving the page: the knob goes home in one step, unseen. If the browser keeps this page for the Back
-  // button, it comes back showing its own language.
   useEffect(() => {
+    // The last moment before the other page takes over: note the place again, in case the page was still moving.
+    const swap = () => { if (leaving.current) { try { savePlace(); } catch { /* storage is off */ } } };
+    // Leaving the page: the knob goes home in one step, unseen. If the browser keeps this page for the Back
+    // button, it comes back showing its own language.
     const home = () => {
+      leaving.current = false;
       const el = box.current;
       if (!el) return;
       el.classList.add("lang-still");
@@ -61,23 +56,27 @@ export function LangSwitch({ lang, label }: { lang: Lang; label: string }) {
       void el.offsetWidth; // take the jump in now, while the slide is switched off
       el.classList.remove("lang-still");
     };
+    addEventListener("pageswap", swap);
     addEventListener("pagehide", home);
-    return () => { removeEventListener("pagehide", home); clearTimeout(timer.current); };
+    return () => { removeEventListener("pageswap", swap); removeEventListener("pagehide", home); clearTimeout(timer.current); };
   }, [lang]);
 
   const go = (to: Lang) => (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     const el = box.current;
-    if (el) {
-      el.dataset.on = to;
+    const path = e.currentTarget.pathname;
+    if (el) el.dataset.on = to;
+    // The browser holds the page still while the next one opens, so let the knob finish its slide (--dur-fast) first.
+    const slide = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : tokenMotion.duration.fast;
+    clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => {
+      let hash = "";
+      if (onHome()) { try { savePlace(); leaving.current = true; } catch { hash = hereHash(); } }
       // Still here after ten seconds (the page never opened): the knob slides back.
-      clearTimeout(timer.current);
-      timer.current = window.setTimeout(() => { el.dataset.on = lang; }, 10000);
-    }
-    let hash = "";
-    if (onHome()) { try { savePlace(); } catch { hash = hereHash(); } }
-    location.assign(e.currentTarget.pathname + hash);
+      timer.current = window.setTimeout(() => { leaving.current = false; if (el) el.dataset.on = lang; }, 10000);
+      location.assign(path + hash);
+    }, slide);
   };
 
   return (

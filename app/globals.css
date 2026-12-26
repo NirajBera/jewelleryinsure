@@ -126,24 +126,24 @@ html.menu-open .nav { transform: none; background: transparent; box-shadow: none
 .nav-link:hover { color: var(--c-text-accent); }
 .nav-link:hover::after { transform: translateX(-50%) rotate(45deg) scale(1); }
 .nav-end { justify-self: end; display: flex; align-items: center; gap: var(--s-3); }
+.nav-end .btn { min-width: 149px; } /* the width of the longer (English) label, so the language switch sits in the same spot on both pages */
 .burger { display: none; width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--c-inverse); flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
 .burger i { display: block; width: 20px; height: 2.5px; border-radius: 2px; background: var(--c-text-inverse); transition: transform 350ms var(--ease-out), opacity var(--dur-fast); }
 .burger.x i:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
 .burger.x i:nth-child(2) { opacity: 0; }
 .burger.x i:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
 
-/* Language switch: English | हिन्दी. The current language sits on the dark knob; the other is a link to its page. */
 /* English | हिन्दी: a pill of two equal halves with a dark knob under the language in use. data-on names that
    language: the knob sits under the first half and moves one width across for the second, and the label on the
    knob turns light. A click sets data-on to the other language (components/Nav.tsx), so the knob slides at once.
-   The knob and both labels are named view-transition parts, so when the other page opens the knob carries on to
-   its place under the labels (see "language switch" below). */
+   Each half has a set width, a little more than its label needs in any Hindi font, so the pill is the same size on
+   both pages. */
 .lang { display: inline-grid; grid-template-columns: 1fr 1fr; align-items: center; padding: var(--s-1); border-radius: var(--r-pill); background: var(--c-surface); box-shadow: inset 0 0 0 1px var(--c-line); }
-.lang-knob { grid-area: 1 / 1; align-self: stretch; border-radius: var(--r-pill); background: var(--c-inverse); view-transition-name: lang-knob; transition: transform var(--dur-slide) var(--ease-out); }
+.lang-knob { grid-area: 1 / 1; align-self: stretch; border-radius: var(--r-pill); background: var(--c-inverse); transition: transform var(--dur-fast) var(--ease-out); }
 .lang[data-on="hi"] .lang-knob { transform: translateX(100%); }
-.lang-opt { grid-row: 1; position: relative; display: grid; place-items: center; min-width: 44px; height: 38px; padding: 0 var(--s-3); border-radius: var(--r-pill); font: 700 var(--fs-caption)/1 var(--font-display); color: var(--c-text); white-space: nowrap; transition: color var(--dur-fast); -webkit-tap-highlight-color: transparent; }
-.lang-opt:lang(en) { grid-column: 1; view-transition-name: lang-en; }
-.lang-opt:lang(hi) { grid-column: 2; view-transition-name: lang-hi; }
+.lang-opt { grid-row: 1; position: relative; display: grid; place-items: center; min-width: 53px; height: 38px; padding: 0 var(--s-2); border-radius: var(--r-pill); font: 700 var(--fs-caption)/1 var(--font-display); color: var(--c-text); white-space: nowrap; transition: color var(--dur-fast); -webkit-tap-highlight-color: transparent; }
+.lang-opt:lang(en) { grid-column: 1; }
+.lang-opt:lang(hi) { grid-column: 2; }
 .lang[data-on="en"] .lang-opt:lang(en), .lang[data-on="hi"] .lang-opt:lang(hi) { color: var(--c-text-inverse); }
 .lang-still * { transition: none !important; }
 @media (forced-colors: active) {
@@ -152,18 +152,23 @@ html.menu-open .nav { transform: none; background: transparent; box-shadow: none
 }
 
 /* ---------- language switch: a smooth change of page ----------
-   / and /hi/ are separate pages. The switch saves the visitor's place, and the new page's opening script scrolls
-   back to it before the first paint (app/root-shell.tsx). Where the browser supports view transitions between
-   pages (Chrome, Edge, Safari) the old page then fades into the new one in place, while the switch's knob finishes
-   its slide. Other browsers simply open the page at the same spot. Off when the visitor asks for reduced motion.
-   html.lang-in (set by that script) skips the hero's entrance animations, so nothing plays twice. */
+   / and /hi/ are separate pages. The knob slides across, then the other page opens with everything on screen where
+   it was (lib/lang-place.ts) and in its own fonts (app/root-shell.tsx), so only the words change. Where the browser
+   supports view transitions between pages (Chrome, Edge, Safari) the old words melt into the new ones: short, and
+   quick off the mark, so the two languages are never seen on top of each other for long. Other browsers change at
+   once. Off when the visitor asks for reduced motion.
+   The new page is there in full from the start and only the old one, on top of it, fades. The browser's own
+   cross-fade moves both and adds their light together, and when the two slip out of step the whole page flashes.
+   html.lang-in skips the hero's entrance animations; html.lang-set switches transitions off while the page is put
+   in place. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
-  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 340ms; animation-timing-function: ease; }
-  ::view-transition-group(lang-knob) { animation-duration: var(--dur-slide); animation-timing-function: var(--ease-out); }
-  ::view-transition-group(lang-en), ::view-transition-group(lang-hi) { animation-duration: 340ms; }
+  ::view-transition-old(root) { z-index: 1; mix-blend-mode: normal; animation: melt var(--dur-fast) var(--ease-out) both; }
+  ::view-transition-new(root) { mix-blend-mode: normal; animation: none; }
 }
-html.lang-in .h1 .ln > span, html.lang-in .hero-sub, html.lang-in .hero-btns, html.lang-in .hero-photo { animation: none; }
+@keyframes melt { to { opacity: 0; } }
+html.lang-in .h1 .ln > span, html.lang-in .hero-sub, html.lang-in .hero-btns, html.lang-in .hero-photo, html.lang-in .hero-tag { animation: none; }
+html.lang-set .nav, html.lang-set .float-wa { transition: none; }
 a.lang-opt:hover { color: var(--c-text-accent); }
 html.menu-open .lang { background: var(--c-canvas); }
 
@@ -399,6 +404,7 @@ html.js .ch2-map.rv.in .ch2-area { opacity: 1; translate: none; transition: opac
 .ch3-new { animation: fade-up 550ms var(--ease-out) both; animation-delay: calc(var(--k, 0) * 50ms); }
 .ch3-more { display: flex; flex-direction: column; align-items: center; gap: var(--s-3); margin-top: var(--s-7); }
 .ch3-count { font: var(--fw-caption) var(--fs-caption)/var(--lh-caption) var(--ff-caption); color: var(--c-text-muted); }
+.ch3-slim { display: none; } /* "Showing 9 of 20", for screens with three cards a row */
 .ch3-note { max-width: 900px; margin: var(--s-6) auto 0; text-align: center; text-wrap: pretty; }
 .ch3-note b { color: var(--c-text); }
 
@@ -846,7 +852,9 @@ html.js .rv.in[data-rv="5"] { transition-delay: 0.4s; }
   .ch2-area { flex-direction: column; justify-content: center; gap: var(--s-2); padding: var(--s-4) var(--s-3); text-align: center; }
   .ch2-ico { width: 56px; height: 56px; }
   .ch3-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-9); } /* heading keeps to two lines */
-  .ch3-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } /* three a row; PolicySections then shows nine */
+  .ch3-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } /* three a row, nine at first */
+  .ch3-wide { display: none; }
+  .ch3-slim { display: inline; }
   .ch3-band { height: 76px; }
   .ch3-band .pi { width: 46px; height: 46px; }
   .ch3-n { font-size: 32px; }
@@ -954,7 +962,7 @@ html.js .rv.in[data-rv="5"] { transition-delay: 0.4s; }
   .strip-meta { gap: var(--s-5); flex-wrap: wrap; }
   .bar-wrap { flex-basis: 100%; }
   .why-art { width: 170px; height: 170px; }
-  .lang-opt { min-width: 40px; height: 36px; padding: 0 10px; }
+  .lang-opt { min-width: 49px; height: 36px; }
   .sec.ch1-sec { padding-top: var(--s-6); }
   .ch1-grid { gap: 10px; margin-top: var(--s-4); }
   .ch1-tile { gap: 10px; min-height: 76px; padding: 10px 12px 10px 10px; border-radius: var(--r-md); }
@@ -1034,7 +1042,7 @@ html.js .rv.in[data-rv="5"] { transition-delay: 0.4s; }
   .mark { font-size: clamp(18px, 5.6vw, 21px); letter-spacing: -1px; }
   .mark-d { width: 11px; height: 11px; }
   .burger { width: 44px; height: 44px; }
-  .lang-opt { min-width: 34px; height: 34px; padding: 0 9px; font-size: 12px; }
+  .lang-opt { min-width: 45px; height: 34px; padding: 0 var(--s-1); font-size: 12px; }
   .hero-btns { flex-direction: column; align-items: center; }
   .hero-btns .btn { width: 100%; max-width: 320px; }
   .hero-tag { bottom: var(--s-6); padding-right: var(--s-5); }

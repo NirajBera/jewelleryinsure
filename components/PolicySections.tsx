@@ -18,8 +18,8 @@ import { PolicyIcon } from "./PolicyIcons";
 import { Arrow, Cross, Play, Plus, WhatsApp } from "./Illus";
 
 /* Four cards a row from 1280px up: the opposite of globals.css's (max-width: 1279px), so no width falls between.
-   The page is built with the desktop count; smaller screens drop to nine once the page has loaded, and those
-   cards are below the fold then. */
+   The page is built with the desktop count, twelve. Until this script knows the screen, globals.css hides the last
+   three on smaller ones (.ch3-wide), so nothing below the cards moves when the page has loaded. */
 const WIDE = "not all and (max-width: 1279px)";
 const watchWide = (onChange: () => void) => {
   const m = matchMedia(WIDE);
@@ -116,6 +116,7 @@ export function PolicySections({ text }: { text: Content["chapter3"] }) {
   };
 
   const label = shown < total ? text.more : text.less;
+  const count = (n: number) => fill(text.count, { n, total });
 
   return (
     <>
@@ -126,7 +127,7 @@ export function PolicySections({ text }: { text: Content["chapter3"] }) {
           return (
             <li
               key={i}
-              className={fresh ? "ch3-card ch3-new" : "ch3-card"}
+              className={`ch3-card${fresh ? " ch3-new" : ""}${pages === 1 && i >= 9 ? " ch3-wide" : ""}`}
               hidden={i >= shown}
               data-rv={i < step ? String((i % cols) + 1) : undefined}
               style={fresh ? ({ "--k": i - batch } as CSSProperties) : undefined}
@@ -154,7 +155,9 @@ export function PolicySections({ text }: { text: Content["chapter3"] }) {
 
       {total > step && (
         <div className="ch3-more">
-          <p className="ch3-count" aria-live="polite">{fill(text.count, { n: shown, total })}</p>
+          <p className="ch3-count" aria-live="polite">
+            {pages > 1 ? count(shown) : <><span className="ch3-wide">{count(12)}</span><span className="ch3-slim">{count(9)}</span></>}
+          </p>
           <button type="button" ref={moreBtn} className="btn btn-outline" onClick={more} aria-controls="ch3-grid" data-mag>
             <span className="btn-t1">{label}</span>
             <span className="btn-t2" aria-hidden="true">{label}</span>

@@ -40,8 +40,8 @@ How to change things:
 - **Recolour everything:** edit the three `brand` colours. Every tint, shade and role is mixed from them in OKLCH, and the text colours re-pick themselves to stay readable (WCAG AA).
 - **One role:** edit `color`. For example, point `accent` at a green step to make the buttons green.
 - **Type sizes:** edit `typeScale`. Each role lists its size at desktop, 991, 767 and 479px, either in pixels or as a CSS value (the hero headline uses `clamp()` and `min()` so it scales with the screen).
-- **Fonts:** install the new font, change its import in `app/root-shell.tsx` and its family in `font`.
-- **Hindi type:** `fontDeva` and `hindi` in the tokens. The Hindi page adds Noto Sans Devanagari after the brand fonts (so English words keep them), sets every letter spacing to 0 and raises the line heights, because Devanagari marks sit above and below the line. The English page never downloads the Devanagari font.
+- **Fonts:** install the new font, change its two lines in `app/fonts.ts` (the import, and the file every page is set in) and its family in `font`. Each page loads its own fonts before it is first shown, so text never appears in a stand-in font and then jumps.
+- **Hindi type:** `fontDeva` and `hindi` in the tokens. The Hindi page adds Noto Sans Devanagari after the brand fonts (so English words keep them), sets every letter spacing to 0 and raises the line heights, because Devanagari marks sit above and below the line. The English page does not use the Devanagari font; it only fetches it quietly once it has loaded, so a switch to Hindi has it ready.
 - **Spacing, radius, shadows, motion:** edit `space`, `radius`, `shadow` and `motion`. `motion.js` also drives the scroll and cursor effects.
 
 ## Edit content
@@ -61,7 +61,7 @@ GSTIN and social links have empty slots in `lib/site.ts`.
 
 ## Languages
 - **Pages:** `app/(en)/` holds the English pages (`/` and `/design-system`) and `app/hi/` the Hindi page. Each folder has its own root layout, so each page carries the right `<html lang>`, title, description and link preview, plus `hreflang` links to the other language. Both render the same page, `components/HomePage.tsx`, and the same shell, `app/root-shell.tsx`.
-- **Switch:** "EN | हिन्दी" sits in the nav bar at every screen size. A click slides the knob across at once and opens the other language at the exact spot you were reading (the same section, the same way through it). In Chrome, Edge and Safari the old page fades into the new one; other browsers open the page in place without the fade. With "reduce motion" on there is no slide and no fade. Three pieces do it: `LangSwitch` in `components/Nav.tsx` saves your place, the opening script in `app/root-shell.tsx` scrolls back to it before the first paint, and "language switch" in `app/globals.css` holds the knob and the fade.
+- **Switch:** "EN | हिन्दी" sits in the nav bar at every screen size, in the same spot and at the same size on both pages. A click slides the knob across, then the other language opens with what you were reading still in the same place on screen, so only the words change. In Chrome, Edge and Safari the old words melt into the new ones; other browsers change at once. With "reduce motion" on there is no slide and no melt. Four pieces do it: `LangSwitch` in `components/Nav.tsx` (the knob and the click), `lib/lang-place.ts` (notes where each block on screen sits, and puts the next page there before it is first shown), `app/fonts.ts` (the right fonts from the first moment) and "language switch" in `app/globals.css` (the melt).
 - **404:** `app/global-not-found.tsx` (enabled in `next.config.ts`) shows a not-found page in both languages, because a broken link can come from either one.
 - **Hindi wording:** chapters 1 and 2 use the client's own Hindi from the Harsh Vora storybook, chapter 3 the client's own Hindi from their brochure, and Sethji's story, the risks and chapters 4 to 6 the client's own Hindi from the storybooks. The rest of the Hindi is our translation in the same style; the client should read it through before launch. The English of chapter 3 is our translation of the brochure.
 - **Another language:** copy `lib/content/hi.ts`, translate it, add the language to `lib/lang.ts` and `lib/i18n.ts`, and add a folder like `app/hi/`.
@@ -111,7 +111,7 @@ All of the motion code is in `components/Motion.tsx` and `app/globals.css`.
 - **Claims:** two rows of three photos, each wider than the page, slide through their overflow in opposite directions as you scroll, with a progress bar from 10% to 100%.
 - **About:** the four figures count up when they come into view.
 - **Closing CTA:** the envelope rotates from 50° to 0° and the phone slides in from −100px.
-- **Language switch:** the knob slides to the chosen language (450ms outQuart) and the page cross-fades into the other language (340ms) at the same scroll position. The hero's entrance and the count-ups do not play again.
+- **Language switch:** the knob slides to the chosen language (200ms outQuart), then the old page fades off the new one (200ms outQuart). Only the old page fades: the browser's own cross-fade moves both and can flash. The hero's entrance and the count-ups do not play again, the logo row carries on from where it was, and the bar and WhatsApp button stay put.
 - **Nav:** sits on the page at the top, hides when scrolling down, and comes back pinned when scrolling up. On phones it opens a full-screen menu with a circular reveal.
 - **Other:** scroll reveals, the FAQ accordion, the statements slider (auto-advancing, swipeable, pauses on hover) and a floating WhatsApp button.
 - **Reduced motion:** with "reduce motion" turned on, everything rests in its final state.
@@ -121,6 +121,7 @@ Checked at 1920, 1536, 1440, 1280, 1024, 992, 820, 768, 600, 480, 414, 390, 375,
 - the menu, FAQ, statements slider, chapter 3 pop-ups, review checklist, form checks and language switch all work (tried at 390 and 1280px)
 - every scroll animation reaches its end state, including the closing section
 - the floating WhatsApp button never covers the footer's small print, and the closing section's two characters stand clear of its buttons at every width
+- the language switch was filmed frame by frame in 15 places (desktop, tablet and phone, both ways): once the new page appears no text moves and nothing flashes, and it opens in the right place even with a slow processor and a slow stylesheet. Tested in Chrome only, so try it once in Safari on an iPhone
 
 ## Please confirm with the client before launch
 - The partners section shows the ten insurer logos the client sent, with IndusInd and ICICI Lombard as the main two. Confirm the client may display them and that the list matches the insurers they place business with. The about collage photo also shows the IFFCO-TOKIO and ICICI Lombard logos, from the current site.
