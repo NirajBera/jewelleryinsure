@@ -7,7 +7,7 @@ export const en: Content = {
   meta: {
     title: "Jewellery Insure | Jewellers Block Policy, Rajkot",
     description:
-      "Jewellers Block insurance for showroom stock, courier, travelling stock, fidelity, artisan stock and cash in transit. 17 years, 5,700 jewellers, 578+ claims settled. Talk to Harsh Vora.",
+      "Jewellers Block insurance for showroom stock, courier, travelling stock, fidelity, artisan stock and cash in transit. 24 years, 12,000+ jewellery clients, 2,000+ claims supported. Talk to Harsh Vora.",
     ogTitle: "Jewellery Insure: Ab har jewellery hogi insured",
     ogDescription: "Jewellers Block Policy for showroom stock, courier, travelling stock, fidelity, artisan stock and cash in transit.",
     ogAlt: "Ab har jewellery hogi insured. Harsh Vora, Jewellery Insure",
@@ -279,6 +279,60 @@ export const en: Content = {
 
   /* The storybook's review checklist and button. msgIntro is ours: the WhatsApp message starts with it, in the
      style of the site's other WhatsApp messages, and lists the ticked questions after it. */
+  security: {
+    kicker: "Security checklist",
+    title: "Jewellery Security Checklist",
+    sub: "Fill in your details and complete the security checklist to receive personalised guidance from Harsh Vora.",
+    score: "Live Security Score",
+    count: "{n} of {total} security measures in place",
+    yes: "Yes", no: "No", planned: "Planned", none: "Not answered",
+    items: [
+      { name: "CCTV & Monitoring", sub: "CCTV cameras installed with minimum 3-month recording backup" },
+      { name: "Entry & Access Control", sub: "Lock & key management, floor supervision, door sensors" },
+      { name: "Sensors & Alarm System", sub: "Motion sensors, vibration sensors, wireless alarm system" },
+      { name: "Fire Safety", sub: "Fire extinguisher, smoke sensor, fire exit signage" },
+      { name: "Staff Records", sub: "Staff attendance register, appointment letters, bio-data forms" },
+      { name: "Travelling Documents", sub: "Travelling affidavit, voucher, delivery challan, authority letter" },
+      { name: "Karigar Documents", sub: "Karigar bio-data form, issue & receive voucher, authority letter" },
+      { name: "Cash & Stock Movement Safety", sub: "GPS tracking, cash in transit procedures, safe/locker protocols" },
+    ],
+    details: "Business Details",
+    business: "Business Name", owner: "Owner Name", city: "City", phone: "Mobile Number", whatsapp: "WhatsApp Number", email: "Email Address",
+    notes: "Additional Notes / Concerns",
+    notesPh: "Describe your current security setup or concerns...",
+    errBusiness: "Please enter your business name.", errOwner: "Please enter the owner's name.",
+    submit: "Submit Security Checklist",
+    msgIntro: "Hello Jewellery Insure, here is my Jewellery Security Checklist.",
+    sentTitle: "Your checklist is ready to send.", back: "Back to the form",
+    download: "Download Security Checklist", pdf: "PDF, 4 pages",
+    winTitle: "Excellent Security Score!",
+    winLead: "Your jewellery business security checklist score is 100/100.",
+    winText: "This indicates that your showroom, documentation and safety practices are very well maintained based on this checklist.",
+    noteLabel: "Note:",
+    note: "Final insurance approval, coverage and claim admissibility always depend on insurer policy wording, underwriting and required documents.",
+    winWa: "Talk to Harsh Vora on WhatsApp", close: "Close",
+  },
+  resources: {
+    kicker: "Resource library",
+    title: "Resources & Documents for Jewellers",
+    sub: "Useful sample formats and documentation tools, with videos that explain them, designed to help jewellers maintain better records, improve safety and stay prepared for insurance and claim-related requirements.",
+    doc: "Document", video: "Video", newTab: "opens in a new tab",
+    items: [
+      { cat: "Daily Jewellery Documentation", name: "Karigar Issue & Receive Voucher", text: "Useful format for recording jewellery issue and receive movement between showroom, staff, karigar or related parties." },
+      { cat: "Staff / Business Documentation", name: "Staff Appointment Letter", text: "Sample appointment letter format for maintaining proper staff and business documentation for your jewellery firm." },
+      { cat: "Client / Business Information", name: "Data Form (Bio-Data / KYC)", text: "Useful form to collect important business, jewellery stock and insurance-related details for staff and karigar." },
+      { cat: "Travelling Stock Document", name: "Delivery Challan", text: "Sample delivery challan format for jewellery sent out of your premises." },
+      { cat: "Travelling Stock Document", name: "Travelling Voucher", text: "Useful format for documenting jewellery carried during travel, sales visits, exhibitions or business movement." },
+      { cat: "Travelling Stock Safety", name: "Travelling Affidavit", text: "Sample affidavit format useful for jewellery travelling stock documentation and risk management." },
+      { cat: "Authorization Document", name: "Signature Authority Letter", text: "Format for authorizing a person to sign, receive, handover or manage jewellery/business-related documents." },
+      { cat: "Karigar Documentation", name: "Karigar Sapath Patra", text: "Useful document format for maintaining karigar-related declarations, responsibilities and jewellery work records." },
+      { cat: "Karigar Documentation", name: "In-House Karigar Voucher", text: "Sample issue and receipt voucher sheet for karigars working at your own premises." },
+    ],
+    helpTitle: "Need help choosing the right document?",
+    helpText: "Speak with Harsh Vora for practical guidance on which documents, records and safety practices are useful for your business.",
+    helpButton: "Ask on WhatsApp",
+    helpMsg: "Hello Harsh Vora, I visited your website and need guidance about jewellery insurance documents and checklist.",
+  },
   review: {
     title: "Let’s review your jewellery insurance",
     items: [
@@ -335,7 +389,7 @@ export const en: Content = {
 
   claims: {
     title: "Claims paid to insured jewellers",
-    sub: "578+ claims settled. When it mattered, the claim came through.",
+    sub: "2,000+ claims supported. When it mattered, the claim came through.",
     caption: "Claim paid \u00b7 {name}, {city}",
     alt: "Claim handover to {name}, {city}",
     helpLink: "What to do after a loss",
@@ -347,8 +401,8 @@ export const en: Content = {
     sub: "You'll wonder why you ever bought cover any other way.",
     items: [
       { title: "Practical trade experience", text: "The one agent with real jewellery-business experience. We set up cover the way jewellers work." },
-      { title: "17 years, one focus", text: "Jewellery insurance is all we do, for jewellers across India." },
-      { title: "Claims that come through", text: "578+ claims settled. We tell you what to collect and chase the insurer for you." },
+      { title: "24 years, one focus", text: "Jewellery insurance is all we do, for jewellers across India." },
+      { title: "Claims that come through", text: "2,000+ claims supported. We tell you what to collect and chase the insurer for you." },
       { title: "Security for your wealth", text: "Stock, cash and staff risks under one policy, so nothing falls between the gaps." },
       { title: "Business planning", text: "Proactive advice as you grow: new branches, exhibitions, higher stock." },
       { title: "Support that picks up", text: "Our specialised staff answer the phone and give you straight answers." },
@@ -360,15 +414,43 @@ export const en: Content = {
   about: {
     kicker: "Meet your agent",
     title: "Harsh knows the jewellery trade.",
-    body: "The one and only agent with practical jewellery-business experience. For 17 years Harsh Vora has set up Jewellers Block policies the way jewellers actually work, and stayed on the line when a claim comes in.",
-    chips: ["Jewellery insurance service", "Business planning for clients", "Security for your business", "Customer support that picks up"],
+    // *stars* mark the words set in gold
+    body: [
+      "Harsh Vora is a jewellery insurance specialist based in *Rajkot, Gujarat*. With over *24 years of experience* in jewellery insurance and practical jewellery business exposure, he helps jewellers understand insurance requirements, documentation, safety, claim support and policy guidance.",
+      "His family has been in the jewellery business for over *40 years*. He personally conducted travelling stock business across Uttar Pradesh and Bihar for 9 years, giving him a unique, practical understanding of jewellery manufacturing, retail, wholesale and travelling stock.",
+      "With more than *2,000 claim cases* successfully supported, Harsh Vora brings practical, on-ground experience that no theoretical advisor can match.",
+    ],
+    pointsLabel: "What Harsh brings",
+    points: [
+      { name: "Practical Jewellery Business Experience", sub: "9 years of personal travelling stock experience across UP and Bihar" },
+      { name: "Jewellery Insurance Focus", sub: "Exclusively focused on jewellers stock policy for 24+ years" },
+      { name: "Claim-Time Guidance", sub: "Hands-on support at police stations, accounts offices and courts" },
+      { name: "Documentation Support", sub: "Complete affidavit, voucher and checklist support for your business" },
+      { name: "Security & Safety Awareness", sub: "Comprehensive security audits and safety requirement checklists" },
+    ],
     talk: "Talk to Harsh",
     role: "CEO, Jewellery Insure",
     mainAlt: "Harsh Vora, CEO of Jewellery Insure, in his office",
     subAlt: "Gold jewellery protected by cupped hands, with the IFFCO-TOKIO and ICICI Lombard logos",
+    years: "Years",
+    proofLabel: "Clubs, clients and insurers",
+    proof: [
+      { name: "CEO Club", sub: "ICICI Lombard & IFFCO-TOKIO" },
+      { name: "Platinum Club", sub: "IndusInd General Insurance" },
+      { name: "Clients", sub: "Pan India Network" },
+      { name: "Insurance Companies", sub: "Multi-Company Partner" },
+    ],
   },
 
-  stats: ["Years in jewellery insurance", "Jewellers insured across India", "Jewellers in Uttar Pradesh", "Jewellers' claims settled"],
+  stats: {
+    label: "Our numbers",
+    items: [
+      { name: "Jewellery Clients", sub: "Across India" },
+      { name: "Years Experience", sub: "In Jewellery Insurance" },
+      { name: "Claims Supported", sub: "Successfully Resolved" },
+      { name: "Years Family Business", sub: "Jewellery Industry" },
+    ],
+  },
 
   help: {
     title: "Had a loss? Call us first.",
@@ -428,7 +510,7 @@ export const en: Content = {
     talk: "Talk to us",
     cols: ["Online portals", "General agents"],
     rows: [
-      { label: "Knows the jewellery trade", us: "17 years", a: false, b: "Sometimes" },
+      { label: "Knows the jewellery trade", us: "24 years", a: false, b: "Sometimes" },
       { label: "All six risks in one policy", us: true, a: "Rarely", b: "Varies" },
       { label: "Office you can walk into", us: "Rajkot", a: false, b: "Varies" },
       { label: "Help on the day of a loss", us: "In person", a: "Call centre", b: "Varies" },
@@ -461,11 +543,10 @@ export const en: Content = {
     title: "Let's talk about your shop.",
     body: "Tell us a little about your business and the covers you need. We'll call you back with options.",
     call: "Call",
-    wa: "WhatsApp",
-    waLink: "Message us",
     email: "Email",
     office: "Office",
     directions: "Get directions",
+    map: "Map of the office on Shroff Road, Rajkot",
     hours: "Hours",
   },
 
@@ -476,8 +557,12 @@ export const en: Content = {
     city: "City",
     cityPh: "Rajkot",
     optional: "optional",
-    covers: "What should the policy cover?",
+    need: "What do you need help with?",
+    needPick: "Select Requirement",
+    needs: ["New Jewellery Insurance", "Renewal", "Claim Guidance", "Documentation Help", "Security Checklist", "Exhibition Insurance", "Other"],
+    covers: "Which policy do you need?",
     pickAny: "pick any",
+    policies: ["Jewellers Block Policy", "Exhibition Insurance", "Public Liability Insurance", "Workmen Compensation Cover", "D&O Liability Policy", "CGL Policy"],
     more: "Anything else?",
     morePh: "Approximate stock value, number of branches, how you send parcels...",
     send: "Send on WhatsApp",
@@ -492,8 +577,8 @@ export const en: Content = {
     emailInstead: "Email it instead",
     again: "Start again",
     msgIntro: "Hello Jewellery Insure, I'd like a quote.",
-    labels: { name: "Name", phone: "Phone", business: "Business", city: "City", covers: "Covers", note: "Note" },
-    mailSubject: "Quote request: Jewellers Block Policy",
+    labels: { name: "Name", phone: "Phone", business: "Business", city: "City", need: "Requirement", covers: "Policies", note: "Note" },
+    mailSubject: "Quote request: jewellery insurance",
   },
 
   notFound: {

@@ -297,6 +297,12 @@ export function Check() {
   );
 }
 
+export function Download({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M4.5 19.5h15" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+  );
+}
+
 export function Cross() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 8 8 8m0-8-8 8" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /></svg>

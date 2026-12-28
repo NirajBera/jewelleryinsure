@@ -15,10 +15,12 @@ export const site = {
   agent: "Harsh Vora",
   phoneLabel: "+91 93289 44375",
   phone: "+919328944375",
+  morePhones: [{ label: "+91 96647 46249", tel: "+919664746249" }, { label: "+91 79846 72259", tel: "+917984672259" }], // shown under the main number in the contact section
   whatsapp: "919328944375", // country code + number, digits only
   email: "mail2harshvora@yahoo.com",
   address: ["4th Floor, Madhav Vrund Appt.,", "B/h New Collector's Office,", "Shroff Road,", "Rajkot – 360 001, Gujarat, India."], // one entry per printed line; the last is the city line
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=Madhav+Vrund+Apartment+Shroff+Road+Rajkot",
+  mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3691.6783887583445!2d70.78975841496!3d22.300491485324!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3959ca5ca4dc4e51%3A0x2c4c5dad4f3a6b8a!2sShroff%20Road%2C%20Rajkot%2C%20Gujarat!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin", // Shroff Road, as on the client's other site
   gstin: "", // add the GSTIN here and it shows in the footer
   since: 2002, // in the insurance industry since (client storybook, chapter 5's badge)
   social: [] as { name: string; url: string }[], // e.g. { name: "Instagram", url: "https://www.instagram.com/..." }
@@ -38,12 +40,14 @@ export const navLinks = [
   { href: "#faq", key: "faq" },
 ] as const;
 
-/* The four figures from the "Our Excellent Achievements" block on the current site. Labels: `stats` in the language files. */
-export const stats = [
-  { value: 17, suffix: "" },
-  { value: 5700, suffix: "" },
-  { value: 1000, suffix: "+" },
-  { value: 578, suffix: "+" },
+/* The four figures under the hero, given by the client in December 2026. Words: `stats.items` in the language files,
+   same order. The first is the giant one on gold; yearsInTrade is also on the hero photo's tag. */
+export const yearsInTrade = 24;
+export const stats: { value: number; icon: PolicyIconId; tone: Tone }[] = [
+  { value: 12000, icon: "people", tone: "champagne" },
+  { value: yearsInTrade, icon: "medal", tone: "sage" },
+  { value: 2000, icon: "docs", tone: "emerald" },
+  { value: 40, icon: "store", tone: "gold" },
 ];
 
 /* Insurance partners. The two marked main sit still in the slim grey card; the rest loop in
@@ -109,7 +113,9 @@ export type PolicyIconId =
   | "store" | "pocket" | "briefcase" | "hammer" | "parcel" | "badge" | "cashMove" | "safe" | "counter" | "booth"
   | "stall" | "people" | "cctv" | "glass" | "sign" | "gear" | "scale" | "factory" | "helmet" | "building"
   | "trend" | "safeOut" | "renew" | "docs" | "secure" // the risks after Sethji's story
-  | "crates" | "casting" | "hallmark" | "diamond" | "franchise"; // chapter 4
+  | "crates" | "casting" | "hallmark" | "diamond" | "franchise"
+  | "medal"
+  | "phone" | "pin" | "mail" | "clock"; // the contact card // chapter 4
 export const chapterThree: { icon: PolicyIconId; tone: Tone; video?: string }[] = [
   { icon: "store", tone: "gold", video: "1N6-_reRVVaFcT369_DSigYIjOtYBvUKP" }, // 1 stock in premises
   { icon: "pocket", tone: "sage", video: "1H5UZAYyROkQouVDbHUYO-tdk49D0JypF" }, // 2 shoplifting
@@ -158,8 +164,39 @@ export const chapterFourArt: { icon: PolicyIconId; tone: Tone }[] = [
   { icon: "booth", tone: "sage" }, // exhibitors
 ];
 
-/* A video's page on Google Drive. The file must be shared as "Anyone with the link". */
-export const driveVideo = (id: string) => `https://drive.google.com/file/d/${id}/view`;
+/* A file's page on Google Drive. The file must be shared as "Anyone with the link". */
+export const driveFile = (id: string) => `https://drive.google.com/file/d/${id}/view`;
+
+/* The client's printable security checklist (4 pages), offered with the checklist form and in its popup. */
+export const checklistPdf = "/files/jewellery-security-checklist.pdf";
+
+/* The client's sample documents and the videos that explain them (from linktr.ee/harsh3242), in the order of
+   `resources.items` in the language files. Both open in a new tab; without a video the card shows only the document.
+   The karigar voucher is a Google Sheet anyone can edit, so its link downloads a copy instead of opening the sheet. */
+const youtube = (id: string) => `https://www.youtube.com/watch?v=${id}`;
+export const resources: { doc: string; type: string; video?: string; icon: PolicyIconId; tone: Tone }[] = [
+  { doc: driveFile("1ZkKT-HUZkrHkqiIb8gdyRtR60lNIFRZ0"), type: "JPG", video: driveFile("1vdoSc8us-1qx8JUete066rRduWxuEyC7"), icon: "renew", tone: "gold" },
+  { doc: driveFile("1MpgyAcVvYQLwheprTW9f7oOnmUSdjXTX"), type: "PDF", video: driveFile("1SZ-SKta337NaBHsCL-YC72hRqK28VWJZ"), icon: "badge", tone: "emerald" },
+  { doc: driveFile("15_WKR_7LVf2O7ikW8FRXIF26rjeFTtPM"), type: "PDF", video: driveFile("1J7jQKioofSKWA07JCBZLvJdb02oSP3eL"), icon: "docs", tone: "sage" },
+  { doc: driveFile("1gyJT6I7WsEPoqkYXmW5G1h_G4XlePL0b"), type: "JPG", video: driveFile("1phkHSVutx9urmoFR-YWjIceuhNIH912J"), icon: "parcel", tone: "champagne" },
+  { doc: driveFile("1LEI_dwm_zYTuVwzAxc4kd0I3iQwICUVU"), type: "PDF", video: driveFile("1wj1KM2ha1VzG6N5CwSpgVFm8zBo49X7Y"), icon: "briefcase", tone: "stone" },
+  { doc: driveFile("1lquYweosWH2i7maQoze5vfJ6vsLWGyF8"), type: "PDF", video: driveFile("1-lqj2Ygrwa8_rVOg8qxTFDFssqB_TSR3"), icon: "scale", tone: "emerald" },
+  { doc: driveFile("1ULtyF55Zl3LxgeCMfv5n1rTwg7kDoUEE"), type: "PDF", video: youtube("NDCeTaP_Wmg"), icon: "hallmark", tone: "champagne" },
+  { doc: driveFile("1eK4FnifYQFJjKrCR7VFLPWWgQ-4jSxeh"), type: "PDF", video: youtube("aBshurlPVM8"), icon: "hammer", tone: "gold" },
+  { doc: "https://docs.google.com/spreadsheets/d/1mD42yGGBH0Gi8Df0hd7qbbeHH7Xz-aRjwBVZc2jNIOk/export?format=xlsx", type: "Excel", icon: "gear", tone: "sage" },
+];
+
+/* Icons on the about section's chips. Words: `about.points` in the language files, same order. */
+export const pointIcons: PolicyIconId[] = ["briefcase", "diamond", "scale", "docs", "secure"];
+
+/* The four cards under the about section. Words: `about.proof` in the language files, same order. The client count
+   and the number of insurers come from the lists above, so they always agree. years: the figure is in years. */
+export const proof: { icon: PolicyIconId; tone: Tone; value: number; suffix?: string; years?: boolean }[] = [
+  { icon: "medal", tone: "gold", value: 9, years: true },
+  { icon: "diamond", tone: "emerald", value: 7, years: true },
+  { icon: "people", tone: "sage", value: stats[0].value, suffix: "+" },
+  { icon: "building", tone: "champagne", value: partners.length },
+];
 
 export type { Tone } from "./tokens";
 

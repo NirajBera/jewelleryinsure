@@ -78,6 +78,22 @@ export type Content = {
   chapter4: { kicker: string; title: string; items: string[] /* 8, in the order of chapterFourArt */ };
   chapter5: { kicker: string; title: string; body: string; since: string /* the badge's word over the year */ };
   /* "Let's review your jewellery insurance" (client storybook), shown in chapter 6 under the partners. */
+  security: {
+    kicker: string; title: string; sub: string;
+    score: string; count: string; // {n} {total}
+    yes: string; no: string; planned: string; none: string;
+    items: { name: string; sub: string }[];
+    details: string; business: string; owner: string; city: string; phone: string; whatsapp: string; email: string; notes: string; notesPh: string;
+    errBusiness: string; errOwner: string;
+    submit: string; msgIntro: string; sentTitle: string; back: string;
+    download: string; pdf: string;
+    winTitle: string; winLead: string; winText: string; noteLabel: string; note: string; winWa: string; close: string; // the popup at 100%
+  };
+  resources: {
+    kicker: string; title: string; sub: string; doc: string; video: string; newTab: string;
+    items: { cat: string; name: string; text: string }[]; // in the order of `resources` in lib/site.ts
+    helpTitle: string; helpText: string; helpButton: string; helpMsg: string;
+  };
   review: {
     title: string;
     items: string[]; // the storybook's 9 questions, as tick boxes
@@ -89,8 +105,8 @@ export type Content = {
   covers: Record<CoverId, { name: string; short: string; text: string }>;
   claims: { title: string; sub: string; caption: string /* {name} {city} */; alt: string /* {name} {city} */; helpLink: string; cities: Record<string, string> };
   why: { title: string; sub: string; items: Item[] /* 8 */ };
-  about: { kicker: string; title: string; body: string; chips: string[]; talk: string; role: string; mainAlt: string; subAlt: string };
-  stats: string[]; // labels, in the order of `stats` in lib/site.ts
+  about: { kicker: string; title: string; body: string[]; pointsLabel: string; points: { name: string; sub: string }[]; talk: string; role: string; mainAlt: string; subAlt: string; proofLabel: string; years: string; proof: { name: string; sub: string }[] }; // proof: in the order of `proof` in lib/site.ts, which gives the figure in front of the name
+  stats: { label: string; items: { name: string; sub: string }[] }; // items in the order of `stats` in lib/site.ts
   help: {
     title: string;
     tabsLabel: string;
@@ -109,7 +125,7 @@ export type Content = {
   statements: { label: string; items: string[]; slide: string /* {k} {n} */; show: string /* {k} */; prev: string; next: string };
   compare: { title: string; sub: string; with: string; table: string; feature: string; talk: string; cols: [string, string]; rows: { label: string; us: Mark; a: Mark; b: Mark }[] };
   faq: { title: string; items: [string, string][] };
-  contact: { kicker: string; title: string; body: string; call: string; wa: string; waLink: string; email: string; office: string; directions: string; hours: string };
+  contact: { kicker: string; title: string; body: string; call: string; email: string; office: string; directions: string; hours: string; map: string };
   form: {
     name: string;
     phone: string;
@@ -117,8 +133,12 @@ export type Content = {
     city: string;
     cityPh: string;
     optional: string;
+    need: string; // the dropdown
+    needPick: string;
+    needs: string[];
     covers: string;
     pickAny: string;
+    policies: string[]; // the chips
     more: string;
     morePh: string;
     send: string;
@@ -133,7 +153,7 @@ export type Content = {
     emailInstead: string;
     again: string;
     msgIntro: string;
-    labels: { name: string; phone: string; business: string; city: string; covers: string; note: string };
+    labels: { name: string; phone: string; business: string; city: string; need: string; covers: string; note: string };
     mailSubject: string;
   };
   notFound: { title: string; text: string; home: string }; // the 404 page shows both languages

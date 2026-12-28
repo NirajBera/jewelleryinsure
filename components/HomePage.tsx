@@ -2,13 +2,16 @@
 /* The one-page site, in either language. app/(en)/page.tsx renders it at / and app/hi/page.tsx at /hi/.
    Every word comes from lib/content/<lang>.ts; numbers, photos, logos and illustrations from lib/site.ts.
    This is a server component: client components get only the strings they show. */
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { content } from "@/lib/i18n";
 import { fill, langInfo, langs, type Lang } from "@/lib/lang";
-import { chapterFourArt, chapterOneArt, chapterTwoArt, claims, covers, img, partners, riskArt, sethjiTones, site, stats, telLink, waLink } from "@/lib/site";
+import { chapterFourArt, chapterOneArt, chapterTwoArt, claims, img, partners, proof, resources, riskArt, sethjiTones, site, stats, telLink, waLink, yearsInTrade } from "@/lib/site";
 import { Nav, Wordmark } from "./Nav";
 import { Motion } from "./Motion";
 import { Btn } from "./Btn";
+import { Points } from "./Points";
+import { RollingNumber } from "./RollingNumber";
 import { Statements } from "./Statements";
 import { Faq } from "./Faq";
 import { ContactForm } from "./ContactForm";
@@ -17,8 +20,12 @@ import { PolicySections } from "./PolicySections";
 import { PolicyIcon } from "./PolicyIcons";
 import { storyScenes } from "./StoryArt";
 import { ReviewCheck } from "./ReviewCheck";
+import { SecurityCheck } from "./SecurityCheck";
 import { EnvelopeGuy, PhoneGuy } from "./Characters";
-import { Arrow, BlobSpot, Diamond, Policy, WhatsApp, artIllus } from "./Illus";
+import { Arrow, BlobSpot, Diamond, Download, Play, Policy, WhatsApp, artIllus } from "./Illus";
+
+/* Sets the words between *stars* in the theme's gold. */
+const gold = (s: string) => s.split("*").map((w, i) => (i % 2 ? <b className="gold" key={i}>{w}</b> : w));
 
 /* The two main insurers go in the top card; the others go in the logo row. */
 const mainPartners = partners.filter((p) => p.main);
@@ -94,9 +101,33 @@ export function HomePage({ lang }: { lang: Lang }) {
               </div>
               <figcaption className="hero-tag">
                 <Diamond />
-                <span><b>{t.ui.agent}</b><small>{fill(t.hero.tag, { years: stats[0].value })}</small></span>
+                <span><b>{t.ui.agent}</b><small>{fill(t.hero.tag, { years: yearsInTrade })}</small></span>
               </figcaption>
             </figure>
+          </div>
+        </section>
+
+        {/* ================= NUMBERS: right under the hero. One panel: the client count, giant on gold, and three more
+            figures beside it. The digits roll into place once and the gem behind the big one draws itself. ================= */}
+        <section className="nums-sec" aria-label={t.stats.label}>
+          <div className="container">
+            <ul className="nums" data-rv>
+              {stats.map((st, i) => (
+                <li className={i ? "num" : "num num-big"} key={i} style={{ "--i": i } as CSSProperties}>
+                  {i === 0 && (
+                    <svg className="num-gem" viewBox="0 0 200 170" aria-hidden="true" focusable="false">
+                      {["M50 5H150L195 60 100 165 5 60Z", "M5 60H195", "M50 5 70 60 100 5 130 60 150 5", "M70 60 100 165 130 60"].map((d) => <path key={d} d={d} pathLength={1} />)}
+                    </svg>
+                  )}
+                  <span className="num-ico"><BlobSpot tone={st.tone} n={i} /><PolicyIcon id={st.icon} /></span>
+                  <RollingNumber value={st.value} />
+                  <div className="num-txt">
+                    <p className="num-name">{t.stats.items[i].name}</p>
+                    <p className="num-sub">{t.stats.items[i].sub}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
@@ -286,6 +317,53 @@ export function HomePage({ lang }: { lang: Lang }) {
           </div>
         </section>
 
+        {/* ================= SECURITY CHECKLIST (client's own form): eight questions, a live score, a popup at 100% ================= */}
+        <section className="sc-sec" id="checklist" aria-labelledby="sc-t">
+          <div className="container">
+            <div className="sc-head" data-rv>
+              <p className="kicker"><Diamond />{t.security.kicker}</p>
+              <h2 className="h2" id="sc-t">{t.security.title}</h2>
+              <p className="p-lg">{t.security.sub}</p>
+            </div>
+            <SecurityCheck text={t.security} form={t.form} opensWa={t.ui.opensWa} />
+          </div>
+        </section>
+
+        {/* ================= RESOURCE LIBRARY (client's site): chapter 3's cards, each opening its file or video in a new tab ================= */}
+        <section className="rs-sec" id="resources" aria-labelledby="rs-t">
+          <div className="container">
+            <div className="sc-head" data-rv>
+              <p className="kicker"><Diamond />{t.resources.kicker}</p>
+              <h2 className="h2" id="rs-t">{t.resources.title}</h2>
+              <p className="p-lg rs-sub">{t.resources.sub}</p>
+            </div>
+            <ul className="ch3-grid rs-grid">
+              {resources.map((r, i) => {
+                const it = t.resources.items[i];
+                return (
+                  <li className="ch3-card rs-card" key={r.doc} data-rv={String((i % 5) + 1)}>
+                    <div className={`ch3-band tone-${r.tone}`}><PolicyIcon id={r.icon} /><span className="rs-type">{r.type}</span></div>
+                    <div className="rs-txt">
+                      <p className="rs-cat">{it.cat}</p>
+                      <h3 className="ch3-name">{it.name}</h3>
+                      <p className="rs-p">{it.text}</p>
+                    </div>
+                    <div className="rs-acts">
+                      <a className="ch3-btn" href={r.doc} target="_blank" rel="noopener" aria-label={`${t.resources.doc}: ${it.name} (${t.resources.newTab})`}>{t.resources.doc}{r.type === "Excel" ? <Download /> : <Arrow className="rs-open" />}</a>
+                      {r.video && <a className="ch3-btn rs-play" href={r.video} target="_blank" rel="noopener" aria-label={`${t.resources.video}: ${it.name} (${t.resources.newTab})`}><Play />{t.resources.video}</a>}
+                    </div>
+                  </li>
+                );
+              })}
+              <li className="rs-help" data-rv="5">
+                <h3 className="ch3-name">{t.resources.helpTitle}</h3>
+                <p className="rs-p">{t.resources.helpText}</p>
+                <Btn variant="small" href={waLink(t.resources.helpMsg)} target="_blank" rel="noopener" icon={<WhatsApp className="ico" />} label={t.resources.helpButton} hover={t.ui.opensWa} />
+              </li>
+            </ul>
+          </div>
+        </section>
+
         {/* ================= CLAIMS (jamm's portfolio strips) =================
             Two rows of three large claim photos, each photo shown once: the first three on top, the other three
             below. Each row is wider than the page, and as you scroll the top row slides left and the bottom row
@@ -327,24 +405,26 @@ export function HomePage({ lang }: { lang: Lang }) {
             <div className="about-txt" data-rv="2">
               <p className="kicker"><Diamond />{t.about.kicker}</p>
               <h2 className="h2" id="about-t">{t.about.title}</h2>
-              <p className="p-lg">{t.about.body}</p>
-              <ul className="chips">{t.about.chips.map((s) => <li key={s}>{s}</li>)}</ul>
+              {t.about.body.map((s, i) => <p className={i ? "about-p" : "p-lg"} key={i}>{gold(s)}</p>)}
+              <Points items={t.about.points} label={t.about.pointsLabel} />
               <div className="about-cta">
                 <Btn href="#contact" label={t.about.talk} hover={t.ui.itsFree} />
                 <a className="link-arrow" href={telLink}>{site.phoneLabel} <Arrow /></a>
               </div>
             </div>
           </div>
-          <div className="container">
-            <div className="about-stats">
-              {stats.map((st, i) => (
-                <div className="stat" key={i} data-rv={String(i + 1)}>
-                  <b><span data-count={st.value}>{st.value.toLocaleString("en-IN")}</span>{st.suffix}</b>
-                  <span>{t.stats[i]}</span>
+          <ul className="container proof" aria-label={t.about.proofLabel}>
+            {proof.map((p, i) => (
+              <li className={`proof-card tone-${p.tone}`} key={p.icon} data-rv={String(i + 1)}>
+                <div className="proof-txt">
+                  <p className="proof-name">{t.about.proof[i].name}</p>
+                  <p className="proof-sub">{t.about.proof[i].sub}</p>
                 </div>
-              ))}
-            </div>
-          </div>
+                <p className="proof-num"><b><span data-count={p.value}>{p.value.toLocaleString("en-IN")}</span>{p.suffix}</b>{p.years && <> {t.about.years}</>}</p>
+                <PolicyIcon id={p.icon} />
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* ================= STATEMENTS (jamm's quote slider) ================= */}
@@ -367,16 +447,18 @@ export function HomePage({ lang }: { lang: Lang }) {
               <p className="kicker"><Diamond />{t.contact.kicker}</p>
               <h2 className="h2" id="contact-t">{t.contact.title}</h2>
               <p className="p-lg">{t.contact.body}</p>
-              <dl className="details">
-                <div><dt>{t.contact.call}</dt><dd><a href={telLink}>{site.phoneLabel}</a></dd></div>
-                <div><dt>{t.contact.wa}</dt><dd><a href={wa} target="_blank" rel="noopener">{t.contact.waLink}</a></dd></div>
-                <div><dt>{t.contact.email}</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
-                <div><dt>{t.contact.office}</dt><dd><address>{site.address.map((l) => <span key={l}>{l}<br /></span>)}</address><a className="link-arrow sm" href={site.mapsUrl} target="_blank" rel="noopener">{t.contact.directions} <Arrow /></a></dd></div>
-                <div><dt>{t.contact.hours}</dt><dd>{t.ui.hours}</dd></div>
-              </dl>
+              <div className="ct-card">
+                <dl className="details">
+                  <div><dt><span className="ct-ico"><BlobSpot tone="sage" n={0} /><PolicyIcon id="phone" /></span>{t.contact.call}</dt><dd className="tels"><a href={telLink}>{site.phoneLabel}</a>{site.morePhones.map((p) => <a key={p.tel} href={`tel:${p.tel}`}>{p.label}</a>)}</dd></div>
+                  <div><dt><span className="ct-ico"><BlobSpot tone="champagne" n={1} /><PolicyIcon id="pin" /></span>{t.contact.office}</dt><dd><address>{site.address.join(" ")}</address><a className="link-arrow sm" href={site.mapsUrl} target="_blank" rel="noopener">{t.contact.directions} <Arrow /></a></dd></div>
+                  <div><dt><span className="ct-ico"><BlobSpot tone="emerald" n={2} /><PolicyIcon id="mail" /></span>{t.contact.email}</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+                  <div><dt><span className="ct-ico"><BlobSpot tone="stone" n={3} /><PolicyIcon id="clock" /></span>{t.contact.hours}</dt><dd>{t.ui.hours}</dd></div>
+                </dl>
+              </div>
+              <iframe className="map" src={site.mapEmbed} title={t.contact.map} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
             </div>
             <div className="form-card" data-rv="2">
-              <ContactForm text={t.form} coverNames={Object.fromEntries(covers.map((c) => [c.id, t.covers[c.id].name]))} opensWa={t.ui.opensWa} />
+              <ContactForm text={t.form} opensWa={t.ui.opensWa} />
             </div>
           </div>
         </section>

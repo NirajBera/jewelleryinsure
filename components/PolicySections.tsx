@@ -13,7 +13,7 @@ import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, typ
 import type { Block, Content } from "@/lib/content/types";
 import { fill } from "@/lib/lang";
 import { motion } from "@/lib/motion";
-import { chapterThree, driveVideo, waLink } from "@/lib/site";
+import { chapterThree, driveFile, waLink } from "@/lib/site";
 import { PolicyIcon } from "./PolicyIcons";
 import { Cross, Play, Plus, WhatsApp } from "./Illus";
 
@@ -160,7 +160,7 @@ export function PolicySections({ text }: { text: Content["chapter3"] }) {
 
       {items.map((it, i) => {
         const a = chapterThree[i];
-        const v = a.video ? driveVideo(a.video) : null;
+        const v = a.video ? driveFile(a.video) : null;
         return (
           <dialog
             key={i}

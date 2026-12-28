@@ -1,17 +1,16 @@
 "use client";
 import { useRef, useState } from "react";
-import { covers, site, waLink } from "@/lib/site";
+import { site, waLink } from "@/lib/site";
 import { fill } from "@/lib/lang";
 import type { Content } from "@/lib/content/types";
-import { quote, usePicked } from "@/lib/quote";
 import { Btn, BtnButton } from "./Btn";
+import { Select } from "./Select";
 
 type Errs = Partial<Record<"name" | "phone", string>>;
 
 /* Static site, so no server: sending opens WhatsApp with every detail filled in (email as a fallback).
    Nothing is stored. The message is written in the page's language. */
-export function ContactForm({ text: t, coverNames, opensWa }: { text: Content["form"]; coverNames: Record<string, string>; opensWa: string }) {
-  const picked = usePicked();
+export function ContactForm({ text: t, opensWa }: { text: Content["form"]; opensWa: string }) {
   const [errs, setErrs] = useState<Errs>({});
   const [done, setDone] = useState<{ wa: string; mail: string; first: string } | null>(null);
   const form = useRef<HTMLFormElement>(null);
@@ -34,13 +33,14 @@ export function ContactForm({ text: t, coverNames, opensWa }: { text: Content["f
       ev.currentTarget.querySelector<HTMLInputElement>(`[name=${Object.keys(e)[0]}]`)?.focus();
       return;
     }
-    const names = covers.filter((c) => picked.includes(c.id)).map((c) => coverNames[c.id]);
+    const names = f.getAll("policy").map(String);
     const opt = (k: string, label: string) => { const v = String(f.get(k) || "").trim(); return v ? `${label}: ${v}` : ""; };
     const lines = [
       `${t.labels.name}: ${String(f.get("name")).trim()}`,
       `${t.labels.phone}: ${String(f.get("phone")).trim()}`,
       opt("business", t.labels.business),
       opt("city", t.labels.city),
+      opt("need", t.labels.need),
       names.length ? `${t.labels.covers}: ${names.join(", ")}` : "",
       opt("message", t.labels.note),
     ].filter(Boolean);
@@ -61,7 +61,7 @@ export function ContactForm({ text: t, coverNames, opensWa }: { text: Content["f
         <div className="form-acts">
           <Btn href={done.wa} target="_blank" rel="noopener" label={t.openWa} hover={t.sendIt} />
           <a className="txt" href={done.mail}>{t.emailInstead}</a>
-          <button type="button" className="txt" onClick={() => { setDone(null); quote.clear(); }}>{t.again}</button>
+          <button type="button" className="txt" onClick={() => setDone(null)}>{t.again}</button>
         </div>
       </div>
     );
@@ -87,13 +87,17 @@ export function ContactForm({ text: t, coverNames, opensWa }: { text: Content["f
         <label htmlFor="c-city">{t.city} <em>{t.optional}</em></label>
         <input id="c-city" name="city" autoComplete="address-level2" placeholder={t.cityPh} />
       </div>
+      <div className="f full">
+        <label id="c-need-label" htmlFor="c-need">{t.need} <em>{t.optional}</em></label>
+        <Select id="c-need" name="need" label={t.need} placeholder={t.needPick} options={t.needs} />
+      </div>
       <fieldset className="f full">
         <legend>{t.covers} <em>{t.pickAny}</em></legend>
         <div className="picks">
-          {covers.map((c) => (
-            <label key={c.id}>
-              <input type="checkbox" checked={picked.includes(c.id)} onChange={() => quote.toggle(c.id)} />
-              <span>{coverNames[c.id]}</span>
+          {t.policies.map((p) => (
+            <label key={p}>
+              <input type="checkbox" name="policy" value={p} />
+              <span>{p}</span>
             </label>
           ))}
         </div>

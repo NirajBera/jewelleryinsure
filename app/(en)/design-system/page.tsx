@@ -8,10 +8,11 @@ import {
 } from "@/lib/tokens";
 import { Btn } from "@/components/Btn";
 import { LangSwitch, Wordmark } from "@/components/Nav";
+import { RollingNumber } from "@/components/RollingNumber";
 import { RingBuddy, GoldBar, ShieldGuy, EnvelopeGuy, PhoneGuy } from "@/components/Characters";
 import { Arrow, Check, Chevron, Cross, Diamond, WhatsApp, artIllus, coverIllus, stepIllus, whyIllus } from "@/components/Illus";
 import { PartnerLogo, PartnerMarquee } from "@/components/PartnerLogo";
-import { chapterOneArt, covers, img, partners, stats, steps, why } from "@/lib/site";
+import { chapterOneArt, covers, img, partners, stats, steps, why, yearsInTrade } from "@/lib/site";
 import { en } from "@/lib/content/en";
 import { hi } from "@/lib/content/hi";
 import { fill } from "@/lib/lang";
@@ -231,7 +232,7 @@ export default function DesignSystem() {
                     <small title={r.size.map(cssLen).join("  |  ")}>{r.size.map((v) => (typeof v === "number" ? `${v}px` : "fluid")).join(" / ")} · {r.weight} · {r.leading} · {cssLen(r.tracking[0])}</small>
                   </div>
                   <div className={s.typeSample} style={typeVars(role)}>
-                    {role === "stat" ? "5,700" : role === "label" || role === "nav" || role === "button" ? "Jewellers Block" : "Jewellery insurance, kept simple"}
+                    {role === "stat" ? "12,000" : role === "label" || role === "nav" || role === "button" ? "Jewellers Block" : "Jewellery insurance, kept simple"}
                   </div>
                 </div>
               ))}
@@ -376,7 +377,7 @@ export default function DesignSystem() {
                 );
               })}
               <div className={`card ${s.statCard}`}>
-                <div className="stat"><b>578+</b><span>Jewellers&apos; claims settled</span></div>
+                <div><RollingNumber value={stats[2].value} /><p className="num-name">{en.stats.items[2].name}</p><p className="num-sub">{en.stats.items[2].sub}</p></div>
               </div>
             </div>
 
@@ -415,7 +416,7 @@ export default function DesignSystem() {
             <h3 className={s.h3}>Photo frame and name tag (hero)</h3>
             <figure className="hero-photo" style={{ width: 300, marginLeft: "var(--s-7)", justifySelf: "start" }}>
               <div className="hero-frame"><img src={img.harsh} alt="" width={640} height={640} loading="lazy" decoding="async" /></div>
-              <figcaption className="hero-tag"><Diamond /><span><b>{en.ui.agent}</b><small>{fill(en.hero.tag, { years: stats[0].value })}</small></span></figcaption>
+              <figcaption className="hero-tag"><Diamond /><span><b>{en.ui.agent}</b><small>{fill(en.hero.tag, { years: yearsInTrade })}</small></span></figcaption>
             </figure>
 
             <h3 className={s.h3}>Partners box</h3>

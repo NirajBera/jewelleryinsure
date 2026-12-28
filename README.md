@@ -53,7 +53,7 @@ Change a sentence in both files. `lib/content/types.ts` lists every key, and the
 
 Things that are the same in both languages are in `lib/site.ts`:
 - contact details: phone, WhatsApp, email and address
-- the stats (17 years, 5,700 jewellers, 1,000+ in Uttar Pradesh, 578+ claims)
+- the stats under the hero (24+ years, 12,000+ clients, 2,000+ claims, 40+ years family business; the client's figures, December 2026)
 - the insurers in the partners section (`partners`; see "Partner logos" below)
 - photos, claim photos, and which illustration and colour each cover, chapter card and "why" item uses
 
@@ -87,12 +87,14 @@ To add or replace a logo:
 7. Chapter 4 (from the client's storybook), "Who we protect": in the style of the "why" grid, made compact. Each of the eight kinds of jewellery business is its icon on a colour blob (the blob turns on hover and a spark twinkles), with its name beside it, four to a row. Tablets put the name under the icon; phones show two columns.
 8. Chapter 5, "The person behind the cover": one light panel with the storybook's paragraph beside a gold "Since 2002" seal whose year counts up from 1950, as in the storybook.
 9. Chapter 6, "Our insurance partners" (the storybook's heading and line): the two main insurers (IndusInd and ICICI Lombard) fixed in a slim grey card and the other eight looping beside them. On tablets and phones the card sits above the row. Under them, the storybook's "Let's review your jewellery insurance": its nine questions as tick boxes and its button, which opens WhatsApp with a greeting and the ticked questions (like the site's other WhatsApp buttons).
-10. Claims paid: two rows of three large claim photos (each shown once). Each row is wider than the page and slides from one end to the other as you scroll, the top row left and the bottom row right, while the bar under them fills in step.
-11. About Harsh Vora, with the four figures counting up
-12. Statements slider, with back and next buttons at its sides (beside the dots on phones)
-13. FAQ: eleven questions answered only from what is on the page (chapters 1, 2, 4 and 5, the brochure's 20 sections, Sethji's story and the risks)
-14. Quote form
-15. Dark closing CTA and footer
+10. Security checklist: the client's own form (harsh-shield-insure.base44.app), `components/SecurityCheck.tsx`. Eight questions with Yes / No / Planned, a live score that counts only "Yes", the client's fields, and a popup at 100%. Sending opens WhatsApp with everything filled in; nothing is stored.
+11. Resource library: the client's nine sample documents and eight explaining videos, from their Linktree (`resources` in `lib/site.ts`), as chapter 3's cards with a Document and a Video button. They open on Google Drive or YouTube, so each file must stay shared as "anyone with the link".
+12. Claims paid: two rows of three large claim photos (each shown once). Each row is wider than the page and slides from one end to the other as you scroll, the top row left and the bottom row right, while the bar under them fills in step.
+13. About Harsh Vora, with the four figures counting up
+14. Statements slider, with back and next buttons at its sides (beside the dots on phones)
+15. FAQ: eleven questions answered only from what is on the page (chapters 1, 2, 4 and 5, the brochure's 20 sections, Sethji's story and the risks)
+16. Quote form
+17. Dark closing CTA and footer
 
 The quote form writes its WhatsApp message in the page's language.
 
@@ -131,7 +133,7 @@ Checked at 1920, 1536, 1440, 1280, 1024, 992, 820, 768, 600, 480, 414, 390, 375,
 - The Client Vault app from the proposal isn't mentioned on the page yet. Add a section when it is ready.
 - Have the client read the Hindi page (`/hi/`). Chapters 1 and 2 (storybook) and chapter 3 (brochure) are their own text; everything else is our translation.
 - Chapter 3 repairs a few slips in the brochure's Hindi. Ask the client to confirm them: section 12 came out garbled and was rebuilt, with "हमारे प्रतिष्ठान" written as "आपके प्रतिष्ठान" like the other sections; section 14's first line was cut off, and the start "आपकी दुकान में लगे कांच" was put back; section 6's last line had words missing ("जिनका ... कर्मचारियों पर").
-- Years in business: the hero tag says 17 years (the old site's figure, `stats[0]` in `lib/site.ts`), but chapter 5 of the storybook says Harsh has worked in insurance since 2002 (24 years in 2026). Ask the client which to show.
+- The four numbers under the hero are the client's (December 2026). They replaced the old site's 17 years, 5,700 jewellers and 578+ claims everywhere, and match "since 2002" in chapter 5.
 - The review checklist's WhatsApp greeting ("Hello Jewellery Insure, I'd like a review of my jewellery insurance." and its Hindi) is ours: the storybook's button opened WhatsApp with no message. Ask the client to approve it (`review.msgIntro` in `lib/content/en.ts` and `hi.ts`).
 - The brochure's Important Note lists "Subsidence And / Or Overflowing of Water Tanks"; the standard wording is "Bursting And / Or Overflowing". The page shows it as the brochure prints it, so the client should correct the brochure and the page together.
 - The chapter 3 videos are Google Drive files. They play only while each file stays shared as "anyone with the link". Sections 10 and 11 share one video in the brochure.

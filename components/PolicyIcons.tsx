@@ -271,6 +271,44 @@ const icons: Record<PolicyIconId, () => ReactNode> = {
       <path d="M25 8v9a3 3 0 0 1-6 0v-6" strokeWidth={2.2} />
     </Ico>
   ),
+  /* Years of experience: a rosette */
+  medal: () => (
+    <Ico>
+      <path d="M17 27l-4 15 11-5.5L35 42l-4-15" fill={W} />
+      <circle cx="24" cy="18" r="13" fill={G} />
+      <path d="M24 10.8l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7Z" fill={W} strokeWidth={2} />
+    </Ico>
+  ),
+  /* The contact card: phone, office, email, hours */
+  phone: () => (
+    <Ico>
+      <rect x="13" y="4" width="22" height="40" rx="5" fill={W} />
+      <path d="M13 12h22v21H13Z" fill={G} />
+      <path d="M21.5 38.5h5" />
+      <path d="M20 22.5l3 3 5.5-6" strokeWidth={2.4} />
+    </Ico>
+  ),
+  pin: () => (
+    <Ico>
+      <ellipse cx="24" cy="41" rx="11" ry="3" fill={M} strokeWidth={2.2} />
+      <path d="M24 40S10.5 28 10.5 17.5a13.5 13.5 0 0 1 27 0C37.5 28 24 40 24 40Z" fill={G} />
+      <circle cx="24" cy="17.5" r="5.2" fill={W} />
+    </Ico>
+  ),
+  mail: () => (
+    <Ico>
+      <rect x="5" y="11" width="38" height="27" rx="4" fill={W} />
+      <path d="M6.5 13 24 27.5 41.5 13" fill={G} />
+      <path d="M7 36l11-11.5M41 36 30 24.5" strokeWidth={2.2} />
+    </Ico>
+  ),
+  clock: () => (
+    <Ico>
+      <circle cx="24" cy="24" r="18.5" fill={G} />
+      <circle cx="24" cy="24" r="13" fill={W} strokeWidth={2.2} />
+      <path d="M24 16.5V24l5.5 3.5" />
+    </Ico>
+  ),
   /* Security: a shield with a lock */
   secure: () => (
     <Ico>
