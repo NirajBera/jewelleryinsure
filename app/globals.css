@@ -432,7 +432,7 @@ html:has(.pd[open]) { background: color-mix(in srgb, var(--c-inverse) 42%, var(-
 .pd-kick i { width: 6px; height: 6px; background: var(--c-accent); rotate: 45deg; }
 .pd-x { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--c-canvas); color: var(--c-text); transition: background-color var(--dur-fast), color var(--dur-fast); }
 .pd-x svg { width: 24px; height: 24px; }
-.pd-x:hover { background: var(--c-inverse); color: var(--c-text-inverse); }
+@media (hover: hover) { .pd-x:hover { background: var(--c-inverse); color: var(--c-text-inverse); } }
 .pd-band { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); min-height: 136px; padding: var(--s-5) var(--s-6); border-radius: var(--r-xl); }
 .pd-band .pi { flex: none; width: 84px; height: 84px; overflow: visible; }
 .pd-band-end { display: flex; flex-direction: column; align-items: flex-end; gap: var(--s-3); }

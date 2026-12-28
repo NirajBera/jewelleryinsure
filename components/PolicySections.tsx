@@ -40,8 +40,9 @@ const enLang = (s: string) => (/[\u0900-\u097F]/.test(s) ? undefined : "en");
 /* Screens where the player takes the whole screen: phones, upright or on their side. Same as in globals.css. */
 const PHONE = "(max-width: 767px), (max-height: 500px)";
 
-/* Google Drive's player, under a spinner until it has loaded. It is always drawn at 640 x 360 and scaled
-   to fit, so its own size never changes: in a smaller box Google cuts off the bottom of the video and its buttons. If it takes longer than
+/* Google Drive's player, under a spinner until it has loaded. It is always drawn at 800 x 450 and scaled
+   to fit, so its own size never changes: in a lower box (its touch
+   buttons on iPhones need 440px) Google cuts off the bottom of the video and its buttons. If it takes longer than
    12 seconds, a button to the video on Drive appears instead. An error inside Drive's player cannot be seen from
    here, so the line below it always links to the video as well. */
 function Video({ v, name, text, onFull }: { v: ReturnType<typeof driveVideo>; name: string; text: Content["chapter3"]; onFull: () => void }) {
@@ -54,7 +55,7 @@ function Video({ v, name, text, onFull }: { v: ReturnType<typeof driveVideo>; na
   useLayoutEffect(() => {
     const el = box.current;
     if (!el) return;
-    const fit = () => el.style.setProperty("--z", String(el.clientWidth / 640 || 1));
+    const fit = () => el.style.setProperty("--z", String(el.clientWidth / 800 || 1));
     fit();
     const ro = new ResizeObserver(fit);
     ro.observe(el);
@@ -66,9 +67,9 @@ function Video({ v, name, text, onFull }: { v: ReturnType<typeof driveVideo>; na
         <iframe
           ref={focusOnMount}
           src={v.embed}
-          width={640}
-          height={360}
-          style={{ width: 640, height: 360, maxWidth: "none" }}
+          width={800}
+          height={450}
+          style={{ width: 800, height: 450, maxWidth: "none" }}
           title={fill(text.videoTitle, { name })}
           allow="autoplay; fullscreen; picture-in-picture"
           allowFullScreen
