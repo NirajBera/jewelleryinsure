@@ -442,8 +442,15 @@ html:has(.pd[open]) { background: color-mix(in srgb, var(--c-inverse) 42%, var(-
 .pd-play-i { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--c-accent); color: var(--c-on-accent); }
 .pd-play-i svg { width: 18px; height: 18px; margin-left: 2px; }
 .pd-play:hover { background: var(--c-canvas); color: var(--c-text); }
-.pd-video { aspect-ratio: 16 / 9; border-radius: var(--r-xl); overflow: hidden; background: var(--c-inverse); }
-.pd-video iframe { display: block; width: 100%; height: 100%; border: 0; }
+.pd-video { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-xl); overflow: hidden; background: var(--c-inverse); }
+.pd-video iframe { display: block; border: 0; transform: scale(var(--z, 1)); transform-origin: 0 0; }
+.pd-full { display: none; } /* phones only */
+.pd-wait { position: absolute; inset: 0; display: grid; place-items: center; background: var(--c-inverse); color: var(--c-text-inverse); font: var(--fw-ui) var(--fs-body)/1.4 var(--ff-ui); text-align: center; transition: opacity var(--dur-slow) 2000ms, visibility 0s 2500ms; } /* Google's player reports "loaded" up to 2s before its picture appears */
+.pd-wait > div { position: relative; display: grid; justify-items: center; gap: var(--s-3); padding: var(--s-4); }
+.pd-wait.done { opacity: 0; visibility: hidden; pointer-events: none; }
+.pd-spin { width: 44px; height: 44px; border: 4px solid color-mix(in srgb, var(--c-text-inverse) 28%, transparent); border-top-color: var(--c-accent); border-radius: 50%; animation: pd-spin 900ms linear infinite; }
+@keyframes pd-spin { to { rotate: 360deg; } }
+.pd-help { display: flex; margin-top: var(--s-3); padding: 0 var(--s-4); }
 .pd-body { padding: var(--s-6) var(--s-4) var(--s-3); }
 .pd-t { font: var(--fw-title) var(--fs-heading)/var(--lh-heading) var(--ff-title); letter-spacing: var(--ls-heading); color: var(--c-text); text-wrap: balance; }
 .pd-p { margin-top: var(--s-4); color: var(--c-text-soft); text-wrap: pretty; }
@@ -452,6 +459,30 @@ html:has(.pd[open]) { background: color-mix(in srgb, var(--c-inverse) 42%, var(-
 .pd-list li { position: relative; padding-left: 22px; color: var(--c-text-soft); text-wrap: pretty; }
 .pd-list li::before { content: ""; position: absolute; left: 3px; top: 0.62em; width: 8px; height: 8px; background: var(--c-accent); rotate: 45deg; }
 .pd-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-6); margin-top: var(--s-6); }
+/* Phones: the player gets the whole screen. The video keeps its own 16:9 shape throughout, because Google zooms in
+   and crops it to fill any other. */
+@media (max-width: 767px), (max-height: 500px) {
+  .pd.pd-playing { width: 100%; height: 100dvh; max-height: none; border-radius: 0; background: var(--c-inverse); color: var(--c-text-inverse); }
+  .pd-playing .pd-in { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s-5); height: 100%; padding: 0; overflow: hidden; }
+  .pd-playing .pd-top { position: absolute; inset: max(var(--s-2), env(safe-area-inset-top)) var(--s-2) auto var(--s-4); z-index: 1; padding: 0; }
+  .pd-playing .pd-kick { color: var(--c-accent-on-inverse); }
+  .pd-playing .pd-video { flex: none; width: 100%; border-radius: 0; }
+  .pd-playing .pd-body { display: none; }
+  .pd-playing .pd-full { display: inline-grid; min-width: 200px; }
+  .pd-playing .pd-help { justify-content: center; margin: 0; }
+  .pd-playing .pd-help a { color: var(--c-text-inverse); }
+}
+/* "Full screen" on an upright phone: the video turned a quarter, as large as the screen allows. */
+@media (max-width: 767px) and (orientation: portrait) {
+  .pd-wide .pd-video { position: absolute; left: 50%; top: 50%; width: min(100dvh, 100vw * 16 / 9); transform: translate(-50%, -50%) rotate(90deg); }
+  .pd-wide .pd-kick, .pd-wide .pd-full, .pd-wide .pd-help { visibility: hidden; }
+}
+/* The phone itself on its side: the same, without the turn. */
+@media (max-height: 500px) {
+  .pd-playing .pd-video { width: min(100%, 100dvh * 16 / 9); }
+  .pd-playing .pd-top { inset: var(--s-2) auto auto max(var(--s-2), env(safe-area-inset-left)); }
+  .pd-playing .pd-kick, .pd-playing .pd-full, .pd-playing .pd-help { display: none; }
+}
 @media (forced-colors: active) { .pd { border: 2px solid CanvasText; } .ch3-card { border: 1px solid CanvasText; } }
 
 /* ---------- Sethji's story (the client's "Royal" storybook): its five panels in one row ----------

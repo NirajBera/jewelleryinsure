@@ -62,6 +62,9 @@ export type Content = {
     video: string;
     videoTitle: string; // {name}
     drive: string;
+    full: string; // phones: turn the video sideways to fill the screen
+    loading: string; // while the player loads
+    slow: string; // it has not loaded after a while
     ask: string;
     askText: string; // the WhatsApp message: {name}
     close: string;
