@@ -7,18 +7,15 @@
    - "Read details" (the whole card is the button) opens that section in a dialog in the middle of the screen.
      The page behind blurs and stops scrolling. Esc, the close button or a click outside closes it, and focus
      returns to the card.
-   - A section with a video plays it inside the dialog, from Google Drive, only once "Watch video" is pressed. On
-     phones the player gets the whole screen with a "Full screen" button that turns the video sideways; the close button
-     steps back from there to the details.
+   - A section with a video has a "Watch video" link that opens it on Google Drive in a new tab.
    Each card has its own <dialog>, so every section's details are in the page's HTML from the start. */
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type MouseEvent, type PointerEvent } from "react";
-import { preconnect } from "react-dom";
 import type { Block, Content } from "@/lib/content/types";
 import { fill } from "@/lib/lang";
 import { motion } from "@/lib/motion";
 import { chapterThree, driveVideo, waLink } from "@/lib/site";
 import { PolicyIcon } from "./PolicyIcons";
-import { Arrow, Cross, Play, Plus, WhatsApp } from "./Illus";
+import { Cross, Play, Plus, WhatsApp } from "./Illus";
 
 /* Four cards a row from 1280px up: the opposite of globals.css's (max-width: 1279px), so no width falls between.
    The page is built with the desktop count, twelve. Until this script knows the screen, globals.css hides the last
@@ -36,61 +33,6 @@ const num = (i: number) => String(i + 1).padStart(2, "0");
 /* An English heading inside the Hindi page (the brochure prints sections 13 to 20 in English) gets lang="en", so
    screen readers say it in English. */
 const enLang = (s: string) => (/[\u0900-\u097F]/.test(s) ? undefined : "en");
-
-/* Screens where the player takes the whole screen: phones, upright or on their side. Same as in globals.css. */
-const PHONE = "(max-width: 767px), (max-height: 500px)";
-
-/* Google Drive's player, under a spinner until it has loaded. It is always drawn at 800 x 450 and scaled
-   to fit, so its own size never changes: in a lower box (its touch
-   buttons on iPhones need 440px) Google cuts off the bottom of the video and its buttons. If it takes longer than
-   12 seconds, a button to the video on Drive appears instead. An error inside Drive's player cannot be seen from
-   here, so the line below it always links to the video as well. */
-function Video({ v, name, text, onFull }: { v: ReturnType<typeof driveVideo>; name: string; text: Content["chapter3"]; onFull: () => void }) {
-  const box = useRef<HTMLDivElement>(null);
-  const [state, setState] = useState<"loading" | "slow" | "ready">("loading");
-  useEffect(() => {
-    const t = setTimeout(() => setState((s) => (s === "loading" ? "slow" : s)), 12000);
-    return () => clearTimeout(t);
-  }, []);
-  useLayoutEffect(() => {
-    const el = box.current;
-    if (!el) return;
-    const fit = () => el.style.setProperty("--z", String(el.clientWidth / 800 || 1));
-    fit();
-    const ro = new ResizeObserver(fit);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-  return (
-    <>
-      <div className="pd-video" ref={box}>
-        <iframe
-          ref={focusOnMount}
-          src={v.embed}
-          width={800}
-          height={450}
-          style={{ width: 800, height: 450, maxWidth: "none" }}
-          title={fill(text.videoTitle, { name })}
-          allow="autoplay; fullscreen; picture-in-picture"
-          allowFullScreen
-          referrerPolicy="strict-origin-when-cross-origin"
-          onLoad={() => setState("ready")}
-        />
-        <div className={`pd-wait${state === "ready" ? " done" : ""}`}>
-          <div role="status">
-            {state !== "slow" && <><i className="pd-spin" aria-hidden="true" />{text.loading}</>}
-            {state === "slow" && <>{text.slow}<a className="btn btn-small" href={v.page} target="_blank" rel="noopener"><span className="btn-t1">{text.drive}</span><span className="btn-t2" aria-hidden="true">{text.drive}</span></a></>}
-          </div>
-        </div>
-      </div>
-      <button type="button" className="btn btn-small pd-full" onClick={onFull}><span className="btn-t1">{text.full}</span><span className="btn-t2" aria-hidden="true">{text.full}</span></button>
-      <p className="pd-help"><a className="link-arrow sm" href={v.page} target="_blank" rel="noopener">{text.drive} <Arrow /></a></p>
-    </>
-  );
-}
-
-/* The video player takes focus when it appears (the "Watch video" button it replaces is gone). */
-const focusOnMount = (el: HTMLElement | null) => { el?.focus(); };
 
 const outside = (e: { clientX: number; clientY: number }, el: HTMLElement) => {
   const r = el.getBoundingClientRect();
@@ -114,8 +56,6 @@ export function PolicySections({ text }: { text: Content["chapter3"] }) {
   const [pages, setPages] = useState(1); // how many lots of three rows are open
   const shown = Math.min(pages * step, total);
   const [batch, setBatch] = useState(-1); // first card of the batch "Load more" just added; those cards animate in
-  const [playing, setPlaying] = useState(-1); // the dialog whose video is on
-  const [wide, setWide] = useState(false); // phones: the video is turned sideways to fill the screen
   const dialogs = useRef<(HTMLDialogElement | null)[]>([]);
   const cardBtns = useRef<(HTMLButtonElement | null)[]>([]);
   const moreBtn = useRef<HTMLButtonElement>(null);
@@ -154,14 +94,9 @@ export function PolicySections({ text }: { text: Content["chapter3"] }) {
     if (!d || d.open) return;
     d.showModal();
     d.querySelector(".pd-in")?.scrollTo(0, 0); // the inside scrolls, not the dialog
-    if (chapterThree[i].video) preconnect("https://drive.google.com"); // so the player opens sooner
     motion.lenis?.stop();
   };
-  const onClosed = (i: number) => {
-    motion.lenis?.start();
-    setPlaying((p) => (p === i ? -1 : p));
-    setWide(false);
-  };
+  const onClosed = () => { motion.lenis?.start(); };
   /* A click on the blurred page (outside the dialog box) closes it. Both the press and the release must be
      outside, so selecting text inside and letting go outside does not close it. */
   const onDown = (e: PointerEvent<HTMLDialogElement>) => {
@@ -226,15 +161,14 @@ export function PolicySections({ text }: { text: Content["chapter3"] }) {
       {items.map((it, i) => {
         const a = chapterThree[i];
         const v = a.video ? driveVideo(a.video) : null;
-        const on = v !== null && playing === i;
         return (
           <dialog
             key={i}
             ref={(el) => { dialogs.current[i] = el; }}
-            className={`pd${on ? " pd-playing" : ""}${on && wide ? " pd-wide" : ""}`}
+            className="pd"
             aria-labelledby={`pd-t-${i}`}
             data-lenis-prevent=""
-            onClose={() => onClosed(i)}
+            onClose={onClosed}
             onPointerDown={onDown}
             onClick={onClick}
           >
@@ -244,24 +178,20 @@ export function PolicySections({ text }: { text: Content["chapter3"] }) {
                   <span>{fill(text.section, { n: num(i) })}</span>
                   {it.sub && <><i aria-hidden="true" /><span lang={enLang(it.sub)}>{it.sub}</span></>}
                 </p>
-                <button type="button" className="pd-x" onClick={() => { if (on && matchMedia(PHONE).matches) { if (wide && !matchMedia("(orientation: landscape)").matches) setWide(false); else { setPlaying(-1); setWide(false); } } else dialogs.current[i]?.close(); }} aria-label={text.close}><Cross /></button>
+                <button type="button" className="pd-x" onClick={() => dialogs.current[i]?.close()} aria-label={text.close}><Cross /></button>
               </div>
 
-              {on ? (
-                <Video v={v} name={it.name} text={text} onFull={() => setWide(true)} />
-              ) : (
-                <div className={`pd-band tone-${a.tone}`}>
-                  <PolicyIcon id={a.icon} />
-                  <div className="pd-band-end">
-                    <span className="pd-n" aria-hidden="true">{num(i)}</span>
-                    {v && (
-                      <button type="button" className="pd-play" onClick={() => setPlaying(i)}>
-                        <span className="pd-play-i"><Play /></span>{text.video}
-                      </button>
-                    )}
-                  </div>
+              <div className={`pd-band tone-${a.tone}`}>
+                <PolicyIcon id={a.icon} />
+                <div className="pd-band-end">
+                  <span className="pd-n" aria-hidden="true">{num(i)}</span>
+                  {v && (
+                    <a className="pd-play" href={v} target="_blank" rel="noopener">
+                      <span className="pd-play-i"><Play /></span>{text.video}
+                    </a>
+                  )}
                 </div>
-              )}
+              </div>
 
               <div className="pd-body">
                 <h2 className="pd-t" id={`pd-t-${i}`} lang={enLang(it.name)}>{it.name}</h2>

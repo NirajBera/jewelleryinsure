@@ -158,12 +158,8 @@ export const chapterFourArt: { icon: PolicyIconId; tone: Tone }[] = [
   { icon: "booth", tone: "sage" }, // exhibitors
 ];
 
-/* A Google Drive video: its player (shown in the details dialog) and its page on Drive. The file must be shared
-   as "Anyone with the link". */
-export const driveVideo = (id: string) => ({
-  embed: `https://drive.google.com/file/d/${id}/preview`,
-  page: `https://drive.google.com/file/d/${id}/view`,
-});
+/* A video's page on Google Drive. The file must be shared as "Anyone with the link". */
+export const driveVideo = (id: string) => `https://drive.google.com/file/d/${id}/view`;
 
 export type { Tone } from "./tokens";
 
