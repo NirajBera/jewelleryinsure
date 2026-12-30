@@ -21,7 +21,8 @@ All the photos come from the current site. They are cropped, framed and converte
 
 | File | Where it shows | Original |
 |---|---|---|
-| `harsh-vora.webp` | Hero and About section | `slide-01.png` |
+| `harsh-vora-hero.webp` | Hero | sent by the client, December 2026 |
+| `harsh-vora.webp` | About section | `slide-01.png` |
 | `gold-insurers.webp` | Claims paid strip, about collage | `about-img.png` |
 | `partners/*.webp` | Trusted partners section | the ten insurer logos the client sent, made into single-colour masks by `scripts/partner-logos.mjs` |
 | `claim-1.webp` … `claim-6.webp` | Claims paid strip: DSA, M. R. Parmar, Vinayak, PC Patel, Aditya Ornament, S. R. Patel | `ins1.png` … `ins6.png` |
@@ -78,11 +79,11 @@ To add or replace a logo:
    - If a logo looks heavier or lighter than its neighbours, set `weight` (for example 0.9 or 1.06).
 
 ## Page order
-1. Hero: headline and buttons beside Harsh's photo
+1. Hero: headline and buttons beside Harsh's photo. Under it, the numbers panel, then the four cards (clubs, clients, insurance companies), counting up
 2. Chapter 1 (from the client's storybook), "Precious stock, special protection": the heading beside the story, a dark note, then eight small colour cards for the places a jeweller's stock needs looking after. Compact: about one screen.
-3. Chapter 2, "Understanding Jewellers Block Policy": a light panel drawn as a tree, the one policy at the top with its five areas branching below it. On tablets and phones it becomes a vertical list.
-4. Chapter 3, "20 important sections": the 20 sections of the client's brochure as cards in the "why" colours (four to a row on desktop, three on tablets, a slim row each on phones). Three rows show first, then "Load more". "Read details" opens a dialog in the middle of the screen, with the page behind blurred, holding only the brochure's text for that section and a "Watch video" link (the brochure's "Play" link), which opens the video on Google Drive in a new tab. Under the cards: the brochure's "Important Note".
-5. Sethji's story (from the client's "Royal" storybook): the storybook's five-panel cartoon as one row of five cards, each scene redrawn in the site's mascot style with the storybook's line under it. On tablets and phones the row swipes sideways.
+3. Sethji's story (from the client's "Royal" storybook): the storybook's five-panel cartoon as one row of five cards, each scene redrawn in the site's mascot style with the storybook's line under it. On tablets and phones the row swipes sideways.
+4. Chapter 2, "Understanding Jewellers Block Policy": the storybook's heading beside its text in one light panel (one above the other on phones).
+5. Chapter 3, "20 important sections": the 20 sections of the client's brochure as cards in the "why" colours (four to a row on desktop, three on tablets, a slim row each on phones). Three rows show first, then "Load more". "Read details" opens a dialog in the middle of the screen, with the page behind blurred, holding only the brochure's text for that section and a "Watch video" link (the brochure's "Play" link), which opens the video on Google Drive in a new tab. Under the cards: the brochure's "Important Note".
 6. Important jewellery insurance risks (from the client's storybook): the heading beside a light panel listing the five risks, each with an icon.
 7. Chapter 4 (from the client's storybook), "Who we protect": in the style of the "why" grid, made compact. Each of the eight kinds of jewellery business is its icon on a colour blob (the blob turns on hover and a spark twinkles), with its name beside it, four to a row. Tablets put the name under the icon; phones show two columns.
 8. Chapter 5, "The person behind the cover": one light panel with the storybook's paragraph beside a gold "Since 2002" seal whose year counts up from 1950, as in the storybook.
@@ -90,7 +91,7 @@ To add or replace a logo:
 10. Security checklist: the client's own form (harsh-shield-insure.base44.app), `components/SecurityCheck.tsx`. Eight questions with Yes / No / Planned, a live score that counts only "Yes", the client's fields, and a popup at 100%. Sending opens WhatsApp with everything filled in; nothing is stored.
 11. Resource library: the client's nine sample documents and eight explaining videos, from their Linktree (`resources` in `lib/site.ts`), as chapter 3's cards with a Document and a Video button. They open on Google Drive or YouTube, so each file must stay shared as "anyone with the link".
 12. Claims paid: two rows of three large claim photos (each shown once). Each row is wider than the page and slides from one end to the other as you scroll, the top row left and the bottom row right, while the bar under them fills in step.
-13. About Harsh Vora, with the four figures counting up
+13. About Harsh Vora
 14. Statements slider, with back and next buttons at its sides (beside the dots on phones)
 15. FAQ: eleven questions answered only from what is on the page (chapters 1, 2, 4 and 5, the brochure's 20 sections, Sethji's story and the risks)
 16. Quote form
@@ -108,10 +109,9 @@ All of the motion code is in `components/Motion.tsx` and `app/globals.css`.
 - **Smooth scroll:** Lenis, with lerp 0.1.
 - **Buttons:** on hover the label rolls to a second line (200ms inOutCubic), the colours swap (gold to dark green, with gold text), and the button drifts ±3px toward the cursor.
 - **Hero:** the headline rises line by line and the text and buttons fade up. Harsh's photo slides in from the right in a gold frame, and its name tag pops in. On desktop the photo leans up to 14px toward the cursor. The headline is sized so "Jewellery insurance," always stays on one line.
-- **Chapter 2:** when the panel scrolls into view, its lines draw in (the stem, then the branch from the middle out), then the five cards rise in turn.
 - **Partners:** the two main logos stay still. The logo row beside them scrolls on its own in an endless loop (about 47px a second, faded at both edges) and pauses while the cursor is over it. With "reduce motion" on, it shows every logo once, in still rows.
 - **Claims:** two rows of three photos, each wider than the page, slide through their overflow in opposite directions as you scroll, with a progress bar from 10% to 100%.
-- **About:** the four figures count up when they come into view.
+- **Numbers under the hero:** the panel's figures and the four cards' figures roll together: they start at the same moment (when the panel is half on screen) and stop at the same moment.
 - **Closing CTA:** the envelope rotates from 50° to 0° and the phone slides in from −100px.
 - **Language switch:** the knob slides to the chosen language (200ms outQuart), then the old page fades off the new one (200ms outQuart). Only the old page fades: the browser's own cross-fade moves both and can flash. The hero's entrance and the count-ups do not play again, the logo row carries on from where it was, and the bar and WhatsApp button stay put.
 - **Nav:** sits on the page at the top, hides when scrolling down, and comes back pinned when scrolling up. On phones it opens a full-screen menu with a circular reveal.

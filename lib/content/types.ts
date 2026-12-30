@@ -48,7 +48,7 @@ export type Content = {
   hero: { line1: string; line2: string; sub: string; quote: string; wa: string; photoAlt: string; tag: string /* {years} */ };
   partners: { kicker: string; title: string; sub: string; mainLabel: string; moreLabel: string }; // chapter 6 of the storybook
   chapter1: { kicker: string; title: string; lead: string; body: string; note: string; listIntro: string; items: string[] /* 8, in the order of chapterOneArt */ };
-  chapter2: { kicker: string; title: string; lead: string; body: string; policy: string; areas: string[] /* 5, in the order of chapterTwoArt */; note: string };
+  chapter2: { kicker: string; title: string; lead: string; body: string; note: string };
   chapter3: {
     kicker: string;
     title: string;

@@ -11,6 +11,8 @@
    - [data-rubber]     rubber band on click: scale(1.25, .75) 250ms outQuart, then outElastic 1s
    - [data-count]      count-up over 2s when it scrolls into view; data-count-from sets the start (default 0),
                        data-plain shows the number without digit grouping (for a year)
+   - [data-roll-group] rolling numbers (RollingNumber.tsx) that all start at the same moment, when the group's
+                       first block is half on screen
    - [data-rv]         below-the-fold content slides in from 60px (jamm's slideInBottom)
    Everything works at every screen size. With "reduce motion" on, only the static end states show.
    ============================================================================================= */
@@ -92,6 +94,29 @@ export function Motion() {
       });
     }
     cleanups.push(() => countIO.disconnect());
+
+    /* ---------- rolling numbers: one start for the whole group (data-roll: "wait", then "go"; the rules are in
+       globals.css). A group already on screen has been rolling since the first paint, so it is left alone. ---------- */
+    const rollIO = new IntersectionObserver(
+      (es) => es.forEach((e) => {
+        if (!e.isIntersecting) return;
+        rollIO.unobserve(e.target);
+        e.target.closest<HTMLElement>("[data-roll-group]")!.dataset.roll = "go";
+      }),
+      { threshold: 0.5 },
+    );
+    if (!reduce) {
+      document.querySelectorAll<HTMLElement>("[data-roll-group]").forEach((g) => {
+        const first = g.querySelector("ul");
+        if (!first) return;
+        const r = first.getBoundingClientRect();
+        const seen = switched ? g.getBoundingClientRect().bottom > 0 && r.top < innerHeight : r.bottom > 0 && r.top + r.height / 2 < innerHeight;
+        if (seen) return;
+        g.dataset.roll = "wait";
+        rollIO.observe(first);
+      });
+    }
+    cleanups.push(() => rollIO.disconnect());
 
     /* ---------- "scrolled" flag for the floating call button ---------- */
     const onFlag = () => root.classList.toggle("scrolled", scrollY > innerHeight * 0.8);

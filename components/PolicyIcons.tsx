@@ -227,7 +227,7 @@ const icons: Record<PolicyIconId, () => ReactNode> = {
     </Ico>
   ),
 
-  /* The risks after Sethji's story (riskArt in lib/site.ts). */
+  /* The risks after chapter 3 (riskArt in lib/site.ts). */
   /* Rising gold and silver prices: a gold bar, a silver coin and the price going up */
   trend: () => (
     <Ico>

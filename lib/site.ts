@@ -27,6 +27,7 @@ export const site = {
 };
 
 export const img = {
+  hero: "/images/harsh-vora-hero.webp", // 1100 px wide
   harsh: "/images/harsh-vora.webp",
   gold: "/images/gold-insurers.webp",
   banner: "/images/banner.webp",
@@ -96,15 +97,6 @@ export const chapterOneArt: { art: ArtId; tone: Tone }[] = [
   { art: "cash", tone: "gold" },
 ];
 
-/* Chapter 2: what the policy's sections look after, branching from the one policy. Words: chapter2.areas, same order. */
-export const chapterTwoArt: { art: ArtId; tone: Tone }[] = [
-  { art: "showroom", tone: "gold" },
-  { art: "travel", tone: "sage" },
-  { art: "artisan", tone: "champagne" },
-  { art: "fidelity", tone: "emerald" },
-  { art: "cash", tone: "stone" },
-];
-
 /* Chapter 3: the 20 sections of the Jewellers Block Policy, in the order of the client's brochure
    ("Final Brochure", pages 3 to 8). icon: components/PolicyIcons.tsx. tone: the band colour, cycling through the
    "why" tones so no two neighbours match. video: the Google Drive file id behind the brochure's "Play" button
@@ -112,7 +104,7 @@ export const chapterTwoArt: { art: ArtId; tone: Tone }[] = [
 export type PolicyIconId =
   | "store" | "pocket" | "briefcase" | "hammer" | "parcel" | "badge" | "cashMove" | "safe" | "counter" | "booth"
   | "stall" | "people" | "cctv" | "glass" | "sign" | "gear" | "scale" | "factory" | "helmet" | "building"
-  | "trend" | "safeOut" | "renew" | "docs" | "secure" // the risks after Sethji's story
+  | "trend" | "safeOut" | "renew" | "docs" | "secure" // the risks after chapter 3
   | "crates" | "casting" | "hallmark" | "diamond" | "franchise"
   | "medal"
   | "phone" | "pin" | "mail" | "clock"; // the contact card // chapter 4
@@ -138,10 +130,10 @@ export const chapterThree: { icon: PolicyIconId; tone: Tone; video?: string }[] 
   { icon: "helmet", tone: "emerald", video: "1Ndz1NM9bI7-4PLauAQnv5wC8kXQxBwKe" }, // 19 workmen's compensation
   { icon: "building", tone: "stone", video: "1P6-hy3Ucd9BDamK4LSOGKzZjN4IDC10i" }, // 20 building
 ];
-/* Sethji's story (after chapter 3): the background of each of its five panels. Words: sethji.panels; scenes:
+/* Sethji's story (after chapter 1): the background of each of its five panels. Words: sethji.panels; scenes:
    components/StoryArt.tsx, same order. The last, the lesson, is the emerald one. */
 export const sethjiTones: Tone[] = ["gold", "sage", "champagne", "stone", "emerald"];
-/* The risks (after Sethji's story): an icon (components/PolicyIcons.tsx) and a tile colour for each. Words:
+/* The risks (after chapter 3): an icon (components/PolicyIcons.tsx) and a tile colour for each. Words:
    risks.items, same order. */
 export const riskArt: { icon: PolicyIconId; tone: Tone }[] = [
   { icon: "trend", tone: "gold" }, // rising gold and silver prices
@@ -189,7 +181,7 @@ export const resources: { doc: string; type: string; video?: string; icon: Polic
 /* Icons on the about section's chips. Words: `about.points` in the language files, same order. */
 export const pointIcons: PolicyIconId[] = ["briefcase", "diamond", "scale", "docs", "secure"];
 
-/* The four cards under the about section. Words: `about.proof` in the language files, same order. The client count
+/* The four cards above chapter 1, under the numbers panel. Words: `about.proof` in the language files, same order. The client count
    and the number of insurers come from the lists above, so they always agree. years: the figure is in years. */
 export const proof: { icon: PolicyIconId; tone: Tone; value: number; suffix?: string; years?: boolean }[] = [
   { icon: "medal", tone: "gold", value: 9, years: true },

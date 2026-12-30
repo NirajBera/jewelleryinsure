@@ -87,10 +87,6 @@ export function ContactForm({ text: t, opensWa }: { text: Content["form"]; opens
         <label htmlFor="c-city">{t.city} <em>{t.optional}</em></label>
         <input id="c-city" name="city" autoComplete="address-level2" placeholder={t.cityPh} />
       </div>
-      <div className="f full">
-        <label id="c-need-label" htmlFor="c-need">{t.need} <em>{t.optional}</em></label>
-        <Select id="c-need" name="need" label={t.need} placeholder={t.needPick} options={t.needs} />
-      </div>
       <fieldset className="f full">
         <legend>{t.covers} <em>{t.pickAny}</em></legend>
         <div className="picks">
@@ -102,6 +98,10 @@ export function ContactForm({ text: t, opensWa }: { text: Content["form"]; opens
           ))}
         </div>
       </fieldset>
+      <div className="f full">
+        <label id="c-need-label" htmlFor="c-need">{t.need} <em>{t.optional}</em></label>
+        <Select id="c-need" name="need" label={t.need} placeholder={t.needPick} options={t.needs} />
+      </div>
       <div className="f full">
         <label htmlFor="c-msg">{t.more} <em>{t.optional}</em></label>
         <textarea id="c-msg" name="message" rows={3} placeholder={t.morePh} />

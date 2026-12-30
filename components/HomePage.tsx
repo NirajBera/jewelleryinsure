@@ -6,7 +6,7 @@ import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { content } from "@/lib/i18n";
 import { fill, langInfo, langs, type Lang } from "@/lib/lang";
-import { chapterFourArt, chapterOneArt, chapterTwoArt, claims, img, partners, proof, resources, riskArt, sethjiTones, site, stats, telLink, waLink, yearsInTrade } from "@/lib/site";
+import { chapterFourArt, chapterOneArt, claims, img, partners, proof, resources, riskArt, sethjiTones, site, stats, telLink, waLink, yearsInTrade } from "@/lib/site";
 import { Nav, Wordmark } from "./Nav";
 import { Motion } from "./Motion";
 import { Btn } from "./Btn";
@@ -22,7 +22,7 @@ import { storyScenes } from "./StoryArt";
 import { ReviewCheck } from "./ReviewCheck";
 import { SecurityCheck } from "./SecurityCheck";
 import { EnvelopeGuy, PhoneGuy } from "./Characters";
-import { Arrow, BlobSpot, Diamond, Download, Play, Policy, WhatsApp, artIllus } from "./Illus";
+import { Arrow, BlobSpot, Diamond, Download, Play, WhatsApp, artIllus } from "./Illus";
 
 /* Sets the words between *stars* in the theme's gold. */
 const gold = (s: string) => s.split("*").map((w, i) => (i % 2 ? <b className="gold" key={i}>{w}</b> : w));
@@ -97,7 +97,7 @@ export function HomePage({ lang }: { lang: Lang }) {
             </div>
             <figure className="hero-photo">
               <div className="hero-frame" data-follow="drift" data-rot="0">
-                <img src={img.harsh} alt={t.hero.photoAlt} width={640} height={640} fetchPriority="high" decoding="sync" />
+                <img src={img.hero} alt={t.hero.photoAlt} width={1100} height={1375} fetchPriority="high" decoding="sync" />
               </div>
               <figcaption className="hero-tag">
                 <Diamond />
@@ -108,8 +108,9 @@ export function HomePage({ lang }: { lang: Lang }) {
         </section>
 
         {/* ================= NUMBERS: right under the hero. One panel: the client count, giant on gold, and three more
-            figures beside it. The digits roll into place once and the gem behind the big one draws itself. ================= */}
-        <section className="nums-sec" aria-label={t.stats.label}>
+            figures beside it. The digits roll into place once and the gem behind the big one draws itself.
+            Under it, the four cards: clubs, clients and insurers. Their digits roll together with the panel's. ================= */}
+        <section className="nums-sec" data-roll-group aria-label={t.stats.label}>
           <div className="container">
             <ul className="nums" data-rv>
               {stats.map((st, i) => (
@@ -120,7 +121,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                     </svg>
                   )}
                   <span className="num-ico"><BlobSpot tone={st.tone} n={i} /><PolicyIcon id={st.icon} /></span>
-                  <RollingNumber value={st.value} />
+                  <RollingNumber className="num-v" value={st.value} />
                   <div className="num-txt">
                     <p className="num-name">{t.stats.items[i].name}</p>
                     <p className="num-sub">{t.stats.items[i].sub}</p>
@@ -129,6 +130,18 @@ export function HomePage({ lang }: { lang: Lang }) {
               ))}
             </ul>
           </div>
+          <ul className="container proof" aria-label={t.about.proofLabel}>
+            {proof.map((p, i) => (
+              <li className={`proof-card tone-${p.tone}`} key={p.icon} data-rv={String(i + 1)}>
+                <div className="proof-txt">
+                  <p className="proof-name">{t.about.proof[i].name}</p>
+                  <p className="proof-sub">{t.about.proof[i].sub}</p>
+                </div>
+                <p className="proof-num"><b><RollingNumber value={p.value} suffix={p.suffix ?? ""} /></b>{p.years && <> {t.about.years}</>}</p>
+                <PolicyIcon id={p.icon} />
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* ================= CHAPTER 1 (client storybook): why jewellers need specialist cover =================
@@ -161,58 +174,6 @@ export function HomePage({ lang }: { lang: Lang }) {
           </div>
         </section>
 
-        {/* ================= CHAPTER 2 (client storybook): one policy, many sections =================
-            A light panel drawn as a tree: the one policy at the top, its five areas branching below
-            (a vertical list on phones). The lines draw in when the panel scrolls into view. */}
-        <section className="sec ch2-sec" id="chapter-2" aria-labelledby="ch2-t">
-          <div className="container">
-            <div className="center ch2-head">
-              <p className="kicker" data-rv><Diamond />{t.chapter2.kicker}</p>
-              <h2 className="h2" id="ch2-t" data-rv>{t.chapter2.title}</h2>
-              <p className="p-lg ch2-lead" data-rv>{t.chapter2.lead}</p>
-              <p className="ch2-body" data-rv>{t.chapter2.body}</p>
-            </div>
-            <div className="ch2-map" data-rv>
-              <div className="ch2-hub">
-                <span className="ch2-hub-art"><Policy /></span>
-                <p className="ch2-hub-name">{t.chapter2.policy}</p>
-              </div>
-              <ul className="ch2-areas">
-                {chapterTwoArt.map((a, i) => {
-                  const Art = artIllus[a.art];
-                  return (
-                    <li className="ch2-area" key={a.art} style={{ "--i": i } as React.CSSProperties}>
-                      <span className={`ch2-ico tone-${a.tone}`}><Art /></span>
-                      <span className="ch2-name">{t.chapter2.areas[i]}</span>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-            <p className="fine ch2-note" data-rv>{t.chapter2.note}</p>
-          </div>
-        </section>
-
-        {/* ================= CHAPTER 3 (client brochure): the policy's 20 sections =================
-            Heading beside the brochure's opening line, then the sections as cards in the "why" tones, four to a
-            row on desktop. Each card's "Read details" opens a dialog with the brochure's text and video; under the
-            cards, the brochure's Important Note (in English, as it prints it) and its translation notice. */}
-        <section className="sec ch3-sec" id="chapter-3" aria-labelledby="ch3-t">
-          <div className="container">
-            <div className="ch3-top">
-              <div className="ch3-head" data-rv>
-                <p className="kicker"><Diamond />{t.chapter3.kicker}</p>
-                <h2 className="h2" id="ch3-t">{t.chapter3.title}</h2>
-              </div>
-              <p className="p-lg ch3-lead" data-rv="2">{t.chapter3.lead}</p>
-            </div>
-            <PolicySections text={t.chapter3} />
-            <p className="fine ch3-note" data-rv>
-              <span lang="en"><b>{t.chapter3.noteTitle}:</b> {t.chapter3.note}</span> {t.chapter3.disclaimer}
-            </p>
-          </div>
-        </section>
-
         {/* ================= SETHJI'S STORY (client "Royal" storybook) =================
             The storybook's five-panel cartoon as one row of cards: each scene on its tone, numbered, with the
             storybook's line under it. Tablets and phones swipe the same row sideways. */}
@@ -233,6 +194,43 @@ export function HomePage({ lang }: { lang: Lang }) {
                 );
               })}
             </ol>
+          </div>
+        </section>
+
+        {/* ================= CHAPTER 2 (client storybook): what the policy is, in a few lines ================= */}
+        <section className="sec ch2-sec" id="chapter-2" aria-labelledby="ch2-t">
+          <div className="container">
+            <div className="ch2-box" data-rv>
+              <div>
+                <p className="kicker"><Diamond />{t.chapter2.kicker}</p>
+                <h2 className="h2" id="ch2-t">{t.chapter2.title}</h2>
+              </div>
+              <div className="ch2-copy">
+                <p className="p-lg">{t.chapter2.lead}</p>
+                <p className="ch2-body">{t.chapter2.body}</p>
+                <p className="fine">{t.chapter2.note}</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ================= CHAPTER 3 (client brochure): the policy's 20 sections =================
+            Heading beside the brochure's opening line, then the sections as cards in the "why" tones, four to a
+            row on desktop. Each card's "Read details" opens a dialog with the brochure's text and video; under the
+            cards, the brochure's Important Note (in English, as it prints it) and its translation notice. */}
+        <section className="sec ch3-sec" id="chapter-3" aria-labelledby="ch3-t">
+          <div className="container">
+            <div className="ch3-top">
+              <div className="ch3-head" data-rv>
+                <p className="kicker"><Diamond />{t.chapter3.kicker}</p>
+                <h2 className="h2" id="ch3-t">{t.chapter3.title}</h2>
+              </div>
+              <p className="p-lg ch3-lead" data-rv="2">{t.chapter3.lead}</p>
+            </div>
+            <PolicySections text={t.chapter3} />
+            <p className="fine ch3-note" data-rv>
+              <span lang="en"><b>{t.chapter3.noteTitle}:</b> {t.chapter3.note}</span> {t.chapter3.disclaimer}
+            </p>
           </div>
         </section>
 
@@ -413,18 +411,6 @@ export function HomePage({ lang }: { lang: Lang }) {
               </div>
             </div>
           </div>
-          <ul className="container proof" aria-label={t.about.proofLabel}>
-            {proof.map((p, i) => (
-              <li className={`proof-card tone-${p.tone}`} key={p.icon} data-rv={String(i + 1)}>
-                <div className="proof-txt">
-                  <p className="proof-name">{t.about.proof[i].name}</p>
-                  <p className="proof-sub">{t.about.proof[i].sub}</p>
-                </div>
-                <p className="proof-num"><b><span data-count={p.value}>{p.value.toLocaleString("en-IN")}</span>{p.suffix}</b>{p.years && <> {t.about.years}</>}</p>
-                <PolicyIcon id={p.icon} />
-              </li>
-            ))}
-          </ul>
         </section>
 
         {/* ================= STATEMENTS (jamm's quote slider) ================= */}

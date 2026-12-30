@@ -283,7 +283,11 @@ html.menu-open .lang { background: var(--c-canvas); }
 .rvw-item:has(input:checked) { box-shadow: inset 0 0 0 2px var(--c-accent); }
 @media (hover: hover) { .rvw-item:hover { box-shadow: inset 0 0 0 2px var(--c-accent); } }
 @media (forced-colors: active) { .rvw-item input { appearance: auto; } .rvw-item input::after { content: none; } }
-.pt-box { background: var(--c-surface); border-radius: var(--r-2xl); padding: var(--s-8) var(--s-5) var(--s-5); overflow: hidden; }
+/* Every chapter panel (2, 5 and 6): one padding on all sides (40, 30 on tablets, 20 on phones), one corner, one hairline. */
+.ch2-box, .ch5-box, .pt-box { padding: var(--s-8); border-radius: var(--r-2xl); background: var(--c-surface); box-shadow: inset 0 0 0 1px var(--c-line); }
+.pt-box { overflow: hidden; }
+@media (max-width: 991px) { .ch2-box, .ch5-box, .pt-box { padding: var(--s-7); } }
+@media (max-width: 767px) { .ch2-box, .ch5-box, .pt-box { padding: var(--s-5); } }
 .pt-line { display: flex; align-items: center; gap: var(--s-7); margin-top: var(--s-7); }
 /* The slim card: the two main insurers side by side with a thin rule between them, in dark green (stronger than
    the row beside it). It never moves. --k sizes the logos. */
@@ -292,7 +296,6 @@ html.menu-open .lang { background: var(--c-canvas); }
 .pt-tile + .pt-tile::before { content: ""; position: absolute; left: 0; top: 26%; bottom: 26%; width: 1px; background: var(--c-line-strong); }
 .pt-tile .p-logo { width: calc(var(--k) * var(--sa)); }
 /* Title: the chapter's kicker, heading and line, like the other chapters. */
-.pt-title { margin: 0 var(--s-5); }
 .pt-title .h2 { margin-top: var(--s-3); text-wrap: balance; }
 .pt-sub { max-width: 760px; margin-top: var(--s-4); text-wrap: pretty; }
 /* The other insurers: a logo row that loops on its own. The track holds the list twice, each copy ending in one gap,
@@ -319,7 +322,7 @@ html.menu-open .lang { background: var(--c-canvas); }
    One panel: the client count, giant on a gold block, then three figures between thin lines. Everything plays once:
    as the page opens if the panel is on screen, otherwise when it is scrolled to (.rv / .in, set by
    components/Motion.tsx). Number sizes follow the width of their own cell (cqi), so they always fit. */
-.nums-sec { padding-bottom: var(--s-4); }
+.nums-sec { padding-bottom: var(--s-5); } /* with chapter 1's top padding: the same 60px gap as above the panel and between it and the cards */
 .nums { display: grid; grid-template-columns: 1.12fr repeat(3, minmax(0, 0.7fr)); padding: var(--s-3); border-radius: var(--r-2xl); background: var(--c-surface); box-shadow: inset 0 0 0 1px var(--c-line); }
 .num { container-type: inline-size; position: relative; display: grid; grid-template: "v v" auto "ico txt" auto / auto minmax(0, 1fr); align-content: start; align-items: center; gap: var(--s-3) 10px; padding: 34px var(--s-5) var(--s-4); } /* from the top, so the numbers line up even when a label takes more lines */
 .num-big { isolation: isolate; align-content: center; padding: var(--s-5) var(--s-6); border-radius: var(--r-xl); background: var(--tone-gold); overflow: hidden; }
@@ -332,7 +335,7 @@ html.menu-open .lang { background: var(--c-canvas); }
 .num-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .num-roll { display: inline-flex; margin-left: -0.03em; }
 .num-roll > i { height: 1.1em; margin: -0.05em -0.015em; overflow: hidden; font-style: normal; }
-.num-roll > i::before { content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9"; display: block; line-height: 1.1; text-align: center; white-space: pre; transform: translateY(calc(var(--d) * -5%)); animation: num-roll 1500ms var(--ease-out) calc(250ms + var(--i, 0) * 120ms + var(--k) * 90ms) backwards; }
+.num-roll > i::before { content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9"; display: block; line-height: 1.1; text-align: center; white-space: pre; transform: translateY(calc(var(--d) * -5%)); animation: num-roll calc(1900ms - var(--k) * 90ms) var(--ease-out) calc(250ms + var(--k) * 90ms) backwards; } /* later digits start later but turn faster: every figure, in the panel and the cards, starts and stops together */
 .num-roll > span::before { content: attr(data-c); }
 .num-roll > span:last-child { color: var(--c-text-accent-large); }
 .num-big .num-roll > span:last-child { color: inherit; }
@@ -345,8 +348,10 @@ html.menu-open .lang { background: var(--c-canvas); }
 @keyframes num-roll { from { transform: none; } }
 @keyframes num-line { from { transform: scaleY(0); } }
 @keyframes num-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-html.js .nums.rv:not(.in) :is(.num, .num-roll > i)::before, html.js .nums.rv:not(.in) .num-gem path,
-html.lang-in .nums:not(.rv) :is(.num, .num-roll > i)::before, html.lang-in .nums:not(.rv) .num-gem path { animation: none; }
+html.js .nums.rv:not(.in) .num::before, html.js .nums.rv:not(.in) .num-gem path,
+html.lang-in .nums:not(.rv) .num::before, html.lang-in .nums:not(.rv) .num-gem path,
+html.lang-in .nums-sec:not([data-roll]) .num-roll > i::before { animation: none; }
+.nums-sec[data-roll="wait"] .num-roll > i::before { animation: none; transform: none; } /* all zeros until the group starts */
 
 @media (hover: hover) { .num:hover .num-ico .pi { animation: wiggle 600ms var(--ease-out); } }
 @media (max-width: 991px) {
@@ -389,42 +394,19 @@ html.lang-in .nums:not(.rv) :is(.num, .num-roll > i)::before, html.lang-in .nums
   .ch1-tile:hover .ch1-art { animation: wiggle 600ms var(--ease-out); }
 }
 
-.sec.ch2-sec { padding: var(--s-10) 0; }
-.ch2-head { margin: 0 auto; }
-.ch2-head .h2 { margin-top: var(--s-3); text-wrap: balance; }
-.ch2-lead { max-width: 900px; margin: var(--s-4) auto 0; text-wrap: balance; }
-.ch2-body { max-width: 760px; margin: var(--s-2) auto 0; color: var(--c-text-muted); text-wrap: pretty; }
-.ch2-map { --g: var(--s-4); --stem: var(--s-7); --drop: var(--s-6); --line: color-mix(in srgb, var(--c-accent) 80%, transparent); position: relative; margin-top: var(--s-8); padding: var(--s-8) 3% var(--s-7); border-radius: var(--r-2xl); background: var(--c-surface); color: var(--c-text); }
-/* the policy: icon and name in one row, centred, with the stem running down from its middle */
-.ch2-hub { position: relative; display: flex; align-items: center; justify-content: center; gap: var(--s-5); width: max-content; max-width: 100%; margin: 0 auto; }
-.ch2-hub-art { flex: none; display: grid; place-items: center; width: 88px; height: 88px; border-radius: 50%; background: var(--c-canvas); box-shadow: inset 0 0 0 3px var(--c-accent), 0 0 0 7px color-mix(in srgb, var(--gold-300) 30%, transparent); }
-.ch2-hub-art svg { width: 80%; }
-.ch2-hub-name { font: var(--fw-subhead) var(--fs-subhead)/var(--lh-subhead) var(--ff-subhead); letter-spacing: var(--ls-subhead); color: var(--c-text); text-wrap: balance; }
-.ch2-hub::after { content: ""; position: absolute; top: 100%; left: calc(50% - 1px); width: 2px; height: var(--stem); background: var(--line); transform-origin: top; }
-.ch2-areas { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--g); margin-top: var(--stem); padding-top: var(--drop); }
-/* the branch: one bracket with rounded ends that runs down into the first and last cards; one diamond where the stem meets it */
-.ch2-areas::before { content: ""; position: absolute; top: 0; left: calc(10% - var(--g) * 0.4 - 1px); right: calc(10% - var(--g) * 0.4 - 1px); height: var(--drop); border: 2px solid var(--line); border-bottom: 0; border-radius: var(--r-md) var(--r-md) 0 0; }
-.ch2-areas::after { content: ""; position: absolute; top: -4px; left: calc(50% - 5px); width: 10px; height: 10px; background: var(--c-accent); rotate: 45deg; }
-.ch2-area { position: relative; display: flex; align-items: center; gap: var(--s-3); min-height: 84px; padding: var(--s-3) var(--s-4) var(--s-3) var(--s-3); border-radius: var(--r-lg); background: var(--c-canvas); text-align: left; transition: box-shadow var(--dur-base); }
-.ch2-area::before { content: ""; position: absolute; bottom: 100%; left: calc(50% - 1px); width: 2px; height: var(--drop); background: var(--line); transform-origin: top; }
-.ch2-area:first-child::before, .ch2-area:last-child::before { display: none; } /* the bracket's ends reach these two */
-.ch2-ico { flex: none; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; }
-.ch2-ico svg { width: 88%; }
-.ch2-name { font: 600 var(--fs-body-sm)/var(--lh-heading) var(--font-display); color: var(--c-text); text-wrap: balance; }
-.ch2-note { max-width: 760px; margin: var(--s-4) auto 0; text-align: center; }
-/* Draw-in: stem, then the branch line from the middle out, then each drop and card in turn. */
-html.js .ch2-map.rv .ch2-hub::after, html.js .ch2-map.rv .ch2-area::before { transform: scaleY(0); }
-html.js .ch2-map.rv .ch2-areas::before { transform: scaleX(0); }
-html.js .ch2-map.rv .ch2-area { opacity: 0; translate: 0 18px; }
-html.js .ch2-map.rv .ch2-areas::after { scale: 0; }
-html.js .ch2-map.rv.in .ch2-hub::after { transform: none; transition: transform 350ms var(--ease-out) 300ms; }
-html.js .ch2-map.rv.in .ch2-areas::before { transform: none; transition: transform 550ms var(--ease-out) 550ms; }
-html.js .ch2-map.rv.in .ch2-area::before { transform: none; transition: transform 300ms var(--ease-out) calc(900ms + var(--i) * 60ms); }
-html.js .ch2-map.rv.in .ch2-areas::after { scale: 1; transition: scale 400ms var(--ease-out) 500ms; }
-html.js .ch2-map.rv.in .ch2-area { opacity: 1; translate: none; transition: opacity 550ms var(--ease-out) calc(950ms + var(--i) * 70ms), translate 550ms var(--ease-out) calc(950ms + var(--i) * 70ms), box-shadow var(--dur-base); }
-@media (hover: hover) {
-  .ch2-area:hover { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c-accent) 65%, transparent); }
-  .ch2-area:hover .ch2-ico svg { animation: wiggle 600ms var(--ease-out); }
+/* ---------- chapter 2: heading on the left, text on the right, in one light panel; one above the other on phones ---------- */
+.sec.ch2-sec { padding: 0 0 var(--s-4); }
+.ch2-box { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: var(--s-10); }
+.ch2-box .h2 { margin-top: var(--s-3); text-wrap: balance; }
+.ch2-copy { padding-left: var(--s-7); border-left: 3px solid var(--c-accent); }
+.ch2-copy .p-lg { text-wrap: pretty; }
+.ch2-body { margin-top: var(--s-2); color: var(--c-text-soft); text-wrap: pretty; }
+.ch2-copy .fine { margin-top: var(--s-4); }
+@media (max-width: 991px) { .ch2-box { gap: var(--s-7); } .ch2-box .h2 { font-size: 36px; } .ch2-copy { padding-left: var(--s-5); } }
+@media (max-width: 767px) {
+  .ch2-box { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
+  .ch2-box .h2 { font-size: var(--fs-section); }
+  .ch2-copy { padding: 0; border: 0; }
 }
 
 /* ---------- chapter 3: the policy's 20 sections (client brochure), components/PolicySections.tsx ----------
@@ -507,7 +489,7 @@ html:has(.pd[open]) { background: color-mix(in srgb, var(--c-inverse) 42%, var(-
 /* ---------- Sethji's story (the client's "Royal" storybook): its five panels in one row ----------
    Each card: the scene on its tone with its number, then the storybook's line. Tablets and phones keep the one row
    and swipe it sideways (scroll-snap); there the cards fade in without the rise, so the row never scrolls up and down. */
-.sec.sj-sec { padding: var(--s-10) 0 var(--s-8); }
+.sec.sj-sec { padding: 0 0 var(--s-9); } /* chapter 1's bottom padding is the gap above */
 .sj-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s-4); margin-top: var(--s-7); }
 .sj-card { display: flex; flex-direction: column; gap: var(--s-3); padding: var(--s-2) var(--s-2) var(--s-4); border-radius: var(--r-xl); background: var(--c-surface); box-shadow: inset 0 0 0 1px var(--c-line); }
 .sj-art { position: relative; aspect-ratio: 3 / 2; border-radius: var(--r-lg); overflow: hidden; }
@@ -552,7 +534,7 @@ html:has(.pd[open]) { background: color-mix(in srgb, var(--c-inverse) 42%, var(-
 }
 
 .sec.ch5-sec { padding: var(--s-8) 0; }
-.ch5-box { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--s-10); padding: var(--s-9) var(--s-10); border-radius: var(--r-2xl); background: var(--c-surface); box-shadow: inset 0 0 0 1px var(--c-line); }
+.ch5-box { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--s-10); }
 .ch5-copy .h2 { margin-top: var(--s-3); text-wrap: balance; }
 .ch5-body { max-width: 760px; margin-top: var(--s-4); text-wrap: pretty; }
 .ch5-seal { position: relative; display: grid; place-content: center; justify-items: center; gap: var(--s-1); width: 210px; height: 210px; margin-right: var(--s-4); border-radius: 50%; rotate: -6deg; color: var(--c-text); text-align: center; }
@@ -572,7 +554,7 @@ html:has(.pd[open]) { background: color-mix(in srgb, var(--c-inverse) 42%, var(-
   .ch4-item { flex-direction: column; align-items: flex-start; gap: var(--s-3); }
   .ch4-art { width: 76px; height: 76px; }
   .ch4-art .pi { width: 44px; height: 44px; }
-  .ch5-box { gap: var(--s-8); padding: var(--s-8); }
+  .ch5-box { gap: var(--s-8); }
   .ch5-seal { width: 170px; height: 170px; margin-right: 0; }
   .ch5-seal b { font-size: 50px; }
   .sj-row { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 248px; gap: var(--s-3); margin-inline: calc(var(--gutter) * -1); padding: 2px var(--gutter) var(--s-3); overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: thin; scrollbar-color: var(--c-line-strong) transparent; }
@@ -582,7 +564,7 @@ html:has(.pd[open]) { background: color-mix(in srgb, var(--c-inverse) 42%, var(-
   .rk-wrap { grid-template-columns: 1fr; gap: var(--s-6); }
 }
 @media (max-width: 767px) {
-  .sec.sj-sec { padding: var(--s-9) 0 var(--s-6); }
+  .sec.sj-sec { padding-bottom: var(--s-8); }
   .sj-row { margin-top: var(--s-6); }
   .sec.rk-sec { padding: var(--s-6) 0 var(--s-9); }
   .rk-list { padding: var(--s-1) var(--s-4); border-radius: var(--r-xl); }
@@ -596,7 +578,8 @@ html:has(.pd[open]) { background: color-mix(in srgb, var(--c-inverse) 42%, var(-
   .ch4-art { width: 60px; height: 60px; }
   .ch4-art .pi { width: 36px; height: 36px; }
   .sec.ch5-sec { padding: var(--s-6) 0; }
-  .ch5-box { grid-template-columns: 1fr; gap: var(--s-6); padding: var(--s-6) var(--s-5); border-radius: var(--r-xl); }
+  .ch5-box { grid-template-columns: 1fr; gap: var(--s-6); }
+  .ch2-box, .ch5-box, .pt-box { border-radius: var(--r-xl); }
   .ch5-seal { justify-self: start; width: 140px; height: 140px; }
   .ch5-seal::before { inset: 7px; }
   .ch5-seal b { font-size: 40px; letter-spacing: -1px; }
@@ -851,21 +834,24 @@ html:has(.pd[open]) { background: color-mix(in srgb, var(--c-inverse) 42%, var(-
 .points-lines .on { visibility: visible; opacity: 1; translate: none; transition: opacity var(--dur-slide) var(--ease-out), translate var(--dur-slide) var(--ease-out); }
 .chips { display: flex; flex-wrap: wrap; gap: 10px; margin: var(--s-7) 0 36px; }
 .chips li { padding: 10px 18px; border-radius: var(--r-pill); background: var(--c-surface); font: var(--fw-ui) var(--fs-ui)/var(--lh-ui) var(--ff-ui); }
-/* Under the about section: four flat tiles, words on top, the figure and its drawing at the bottom. */
-.proof { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-3); margin-top: var(--s-9); }
+/* Under the numbers panel: four flat tiles, words on top, the figure and its drawing at the bottom. */
+.proof { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-3); margin-top: var(--s-10); }
 .proof-card { display: grid; grid-template: "txt txt" 1fr "num ico" auto / 1fr auto; align-items: end; gap: var(--s-7) var(--s-2); padding: var(--s-5); border-radius: var(--r-xl); }
 .proof-txt { grid-area: txt; align-self: start; }
 .proof-name { font: var(--fw-subhead) var(--fs-subhead)/var(--lh-subhead) var(--ff-subhead); letter-spacing: var(--ls-subhead); }
 .proof-sub { margin-top: var(--s-1); font-size: var(--fs-body-sm); line-height: 1.4; }
-.proof-num { grid-area: num; font: var(--fw-subhead) var(--fs-subhead)/1 var(--ff-subhead); white-space: nowrap; }
+.proof-num { position: relative; grid-area: num; font: var(--fw-subhead) var(--fs-subhead)/1 var(--ff-subhead); white-space: nowrap; }
 .proof-num b { font: var(--fw-stat) 48px/0.8 var(--ff-stat); letter-spacing: -1.5px; font-variant-numeric: tabular-nums; }
+.proof-num .num-roll > i { margin-block: -0.15em; } /* keeps the figure's line as tall as plain text */
+.proof-num .num-roll { letter-spacing: 0; } /* the digit windows are already set close */
+.proof-num .num-roll > span:last-child { color: inherit; }
 .proof-card .pi { grid-area: ico; width: 54px; height: 54px; margin-bottom: -6px; overflow: visible; }
 @media (hover: hover) { .proof-card:hover .pi { animation: wiggle 600ms var(--ease-out); } }
 @media (max-width: 1279px) { .proof-num b { font-size: 40px; } .proof-card .pi { width: 46px; height: 46px; } }
 @media (max-width: 991px) { .proof { grid-template-columns: 1fr 1fr; } }
 /* Phones: slim rows, the drawing, the words, then the figure. */
 @media (max-width: 767px) {
-  .proof { grid-template-columns: 1fr; gap: 10px; margin-top: var(--s-7); }
+  .proof { grid-template-columns: 1fr; gap: 10px; margin-top: var(--s-9); }
   .proof-card { grid-template: "ico txt num" auto / auto 1fr auto; align-items: center; gap: var(--s-3); padding: var(--s-3) var(--s-4); border-radius: var(--r-lg); }
   .proof-txt { align-self: center; }
   .proof-num { font-size: var(--fs-body-sm); }
@@ -1084,8 +1070,6 @@ html.js .rv.in[data-rv="5"] { transition-delay: 0.4s; }
   .ch1-top { gap: var(--s-9); }
   .ch1-tile { gap: var(--s-3); }
   .ch1-art { width: 60px; height: 60px; }
-  .ch2-area { flex-direction: column; justify-content: center; gap: var(--s-2); padding: var(--s-4) var(--s-3); text-align: center; }
-  .ch2-ico { width: 56px; height: 56px; }
   .ch3-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-9); } /* heading keeps to two lines */
   .ch3-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } /* three a row, nine at first */
   .ch3-wide { display: none; }
@@ -1117,22 +1101,6 @@ html.js .rv.in[data-rv="5"] { transition-delay: 0.4s; }
   .ch1-copy { padding-top: 0; }
   .ch1-intro { margin-top: var(--s-8); }
   .ch1-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ch2-map { --hub: 72px; --pad: var(--s-6); --indent: calc(var(--hub) / 2 + 24px); margin-top: var(--s-7); padding: var(--s-6) var(--s-5); }
-  .ch2-hub { width: auto; margin: 0; justify-content: flex-start; gap: var(--s-4); }
-  .ch2-hub-art { width: var(--hub); height: var(--hub); }
-  .ch2-hub::after, .ch2-areas::before, .ch2-areas::after { display: none; }
-  .ch2-area:first-child::before, .ch2-area:last-child::before { display: block; }
-  .ch2-areas { display: flex; flex-direction: column; gap: var(--g); margin-top: 0; padding-top: var(--pad); }
-  .ch2-area { flex-direction: row; justify-content: flex-start; gap: var(--s-3); min-height: 0; margin-left: var(--indent); padding: var(--s-2) var(--s-4) var(--s-2) var(--s-2); text-align: left; }
-  /* the list's line: from the policy down to the last area, with a short branch to each */
-  .ch2-area::before { top: calc(var(--g) * -1); bottom: calc(var(--g) * -1); height: auto; left: calc(var(--indent) * -1 + var(--hub) / 2 - 1px); }
-  .ch2-area:first-child::before { top: calc(var(--pad) * -1); }
-  .ch2-area:last-child::before { bottom: 50%; }
-  .ch2-area::after { content: ""; position: absolute; top: calc(50% - 1px); left: calc(var(--indent) * -1 + var(--hub) / 2); width: calc(var(--indent) - var(--hub) / 2); height: 2px; background: var(--line); transform-origin: left; }
-  html.js .ch2-map.rv .ch2-area::after { scale: 0 1; }
-  html.js .ch2-map.rv.in .ch2-area::after { scale: 1; transition: scale 400ms var(--ease-out) calc(850ms + var(--i) * 60ms); }
-  .ch2-ico { width: 52px; height: 52px; }
-  .ch2-name { font-size: var(--fs-body); }
   .ch3-top { grid-template-columns: 1fr; gap: var(--s-4); align-items: start; }
   .ch3-grid { gap: var(--s-3); margin-top: var(--s-7); }
   .ch3-card { gap: 10px; padding: 10px; border-radius: var(--r-lg); }
@@ -1171,8 +1139,6 @@ html.js .rv.in[data-rv="5"] { transition-delay: 0.4s; }
   .hero-tag { left: calc(var(--s-5) * -1); bottom: var(--s-7); }
   /* Phones: even 20px steps between the title, the card, the row and the box edge. The main logos stay clearly
      bigger than the row's. */
-  .pt-box { padding: var(--s-6) var(--s-4) var(--s-5); border-radius: var(--r-lg); }
-  .pt-title { margin: 0; }
   .pt-line { margin-top: var(--s-5); gap: var(--s-5); }
   .pt-well { padding: 0 var(--s-1); border-radius: var(--r-md); }
   .pt-tile { --k: 66px; height: 76px; padding: 0 var(--s-2); }
@@ -1196,15 +1162,13 @@ html.js .rv.in[data-rv="5"] { transition-delay: 0.4s; }
   .why-art { width: 170px; height: 170px; }
   .lang-opt { min-width: 49px; height: 36px; }
   .sec.ch1-sec { padding-top: var(--s-6); }
+  .nums-sec { padding-bottom: var(--s-6); }
   .ch1-grid { gap: 10px; margin-top: var(--s-4); }
   .ch1-tile { gap: 10px; min-height: 76px; padding: 10px 12px 10px 10px; border-radius: var(--r-md); }
   .ch1-art { width: 48px; height: 48px; }
   .ch1-n { font-size: 11px; }
   .ch-note { margin-top: var(--s-5); padding: 10px var(--s-5) 10px 10px; border-radius: var(--r-lg); }
   .ch-note-ico { width: 40px; height: 40px; }
-  .ch2-map { --hub: 64px; --indent: calc(var(--hub) / 2 + 18px); padding: var(--s-5) var(--s-4); border-radius: var(--r-xl); }
-  .ch2-ico { width: 48px; height: 48px; }
-  .ch2-name { font-size: var(--fs-body-sm); }
   /* chapter 3 on phones: one slim row per section; the band becomes a square, the pill a plus */
   .ch3-grid { grid-template-columns: 1fr; gap: 10px; margin-top: var(--s-6); }
   .ch3-card { flex-direction: row; align-items: center; gap: var(--s-3); padding: var(--s-2); }

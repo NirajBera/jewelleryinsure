@@ -343,6 +343,6 @@ export function WhatsApp({ className }: { className?: string }) {
 
 export const coverIllus = { showroom: Showroom, courier: Courier, travel: Travel, fidelity: Fidelity, artisan: Artisan, cash: Cash };
 export const stepIllus = { chat: Chat, policy: Policy, claim: Cheque };
-/* Illustrations the chapters pick by name (chapterOneArt / chapterTwoArt in lib/site.ts). */
+/* Illustrations the chapters pick by name (chapterOneArt in lib/site.ts). */
 export const artIllus: Record<ArtId, (p: P) => ReactNode> = { showroom: Showroom, courier: Courier, travel: Travel, fidelity: Fidelity, artisan: Artisan, cash: Cash, vault: Vault, loupe: Loupe, policy: Policy };
 export const whyIllus = { loupe: Loupe, calendar: Calendar, cheque: Cheque, vault: Vault, chart: Chart, phone: Phone, pin: Pin, shield: ShieldCheck };

@@ -72,8 +72,6 @@ export const en: Content = {
     title: "Understanding Jewellers Block Policy",
     lead: "Think of it as one policy built around how a jeweller actually works.",
     body: "Its sections look after different activities: your showroom, your stock on the move, goods with karigars and Angadias, your people and your cash.",
-    policy: "One Jewellers Block Policy",
-    areas: ["Your showroom", "Your stock on the move", "Goods with karigars & Angadias", "Your people", "Your cash"],
     note: "Actual cover depends on the insurer, policy schedule, terms and the options you select.",
   },
 
@@ -560,7 +558,7 @@ export const en: Content = {
     need: "What do you need help with?",
     needPick: "Select Requirement",
     needs: ["New Jewellery Insurance", "Renewal", "Claim Guidance", "Documentation Help", "Security Checklist", "Exhibition Insurance", "Other"],
-    covers: "Which policy do you need?",
+    covers: "Types of insurance",
     pickAny: "pick any",
     policies: ["Jewellers Block Policy", "Exhibition Insurance", "Public Liability Insurance", "Workmen Compensation Cover", "D&O Liability Policy", "CGL Policy"],
     more: "Anything else?",
