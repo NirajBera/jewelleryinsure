@@ -315,9 +315,8 @@ html.menu-open .lang { background: var(--c-canvas); }
 
 /* ---------- chapters 1 and 2: the client's storybook chapters, drawn in the site's own style ----------
    Compact on purpose: each chapter fits in about one screen.
-   Chapter 1: heading beside the story and a dark note (like the hero's name tag), then eight small tone cards.
-   Chapter 2: a light panel drawn as a tree, the one policy on top and its five areas branching below it. On tablets
-   and phones the tree turns into a vertical list. The lines draw in when the panel is revealed. */
+   Chapter 1: heading beside the story and a dark note (like the hero's name tag).
+   Chapter 2: the heading beside its text in one light panel. */
 /* ---------- numbers under the hero ----------
    One panel: the client count, giant on a gold block, then three figures between thin lines. Everything plays once:
    as the page opens if the panel is on screen, otherwise when it is scrolled to (.rv / .in, set by
@@ -381,18 +380,6 @@ html.lang-in .nums-sec:not([data-roll]) .num-roll > i::before { animation: none;
 .ch-note { display: flex; align-items: center; gap: var(--s-4); margin-top: var(--s-6); padding: var(--s-3) var(--s-6) var(--s-3) var(--s-3); border-radius: var(--r-xl); background: var(--c-inverse); color: var(--c-text-inverse); font: 600 var(--fs-body-sm)/var(--lh-body-sm) var(--font-display); text-wrap: pretty; }
 .ch-note-ico { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--c-accent); color: var(--c-on-accent); }
 .ch-note-ico svg { width: 18px; height: 18px; }
-.ch1-intro { margin-top: var(--s-9); font: var(--fw-subhead) var(--fs-subhead)/var(--lh-subhead) var(--ff-subhead); letter-spacing: var(--ls-subhead); }
-.ch1-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-3); margin-top: var(--s-5); }
-.ch1-tile { display: flex; align-items: center; gap: var(--s-4); min-height: 96px; padding: var(--s-3) var(--s-5) var(--s-3) var(--s-3); border-radius: var(--r-lg); transition: transform var(--dur-slide) var(--ease-out); }
-.ch1-art { flex: none; width: 72px; height: 72px; }
-.ch1-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.ch1-n { font: var(--fw-label) 12px/var(--lh-label) var(--ff-label); letter-spacing: var(--ls-label); color: var(--c-text); opacity: 0.55; }
-.ch1-name { font: var(--fw-subhead) var(--fs-subhead)/var(--lh-subhead) var(--ff-subhead); letter-spacing: var(--ls-subhead); color: var(--c-text); text-wrap: balance; }
-@media (hover: hover) {
-  .ch1-tile:hover { transform: translateY(-4px) rotate(-0.6deg); }
-  .ch1-tile:nth-child(even):hover { transform: translateY(-4px) rotate(0.6deg); }
-  .ch1-tile:hover .ch1-art { animation: wiggle 600ms var(--ease-out); }
-}
 
 /* ---------- chapter 2: heading on the left, text on the right, in one light panel; one above the other on phones ---------- */
 .sec.ch2-sec { padding: 0 0 var(--s-4); }
@@ -805,33 +792,6 @@ html:has(.pd[open]) { background: color-mix(in srgb, var(--c-inverse) 42%, var(-
 .why-item .h3 { margin: 15px 0; max-width: 270px; }
 .why-item .muted { line-height: 1.6; }
 
-/* ---------- about ---------- */
-.about { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
-.about-pics { position: relative; padding: 0 var(--s-10) 70px 0; }
-.about-main { border-radius: var(--r-2xl); overflow: hidden; rotate: -2deg; aspect-ratio: 1; background: var(--c-sunk); }
-.about-main img { width: 100%; height: 100%; object-fit: cover; transition: transform 800ms var(--ease-out); }
-.about-pics:hover .about-main img { transform: scale(1.04); }
-.about-sub { position: absolute; right: 0; bottom: 0; width: 44%; border-radius: var(--r-lg); overflow: hidden; border: 8px solid var(--c-canvas); rotate: 5deg; transition: rotate 600ms var(--ease-out); }
-.about-pics:hover .about-sub { rotate: 9deg; }
-.about-sub img { width: 100%; height: auto; }
-.about-sticker { position: absolute; left: -14px; bottom: 96px; padding: 14px var(--s-6); border-radius: var(--r-pill); background: var(--c-accent); color: var(--c-on-accent); rotate: -4deg; box-shadow: var(--shadow-glow); }
-.about-sticker b { display: block; font: 700 22px/1.1 var(--font-display); }
-.about-sticker span { font-size: 13px; opacity: 0.9; }
-.about-txt .h2 { margin-top: var(--s-4); }
-.about-txt .p-lg { margin-top: var(--s-6); }
-.gold { font-weight: 700; color: var(--c-text-accent); }
-.about-p { margin-top: var(--s-4); color: var(--c-text-soft); text-wrap: pretty; }
-.points + .about-cta { margin-top: var(--s-6); }
-/* What Harsh brings (components/Points.tsx): chips, and the chosen one's line below. */
-.points { margin-top: var(--s-6); }
-.points-tabs { display: flex; flex-wrap: wrap; gap: var(--s-2); }
-.point { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; padding: 6px var(--s-4) 6px var(--s-3); border: 0; border-radius: var(--r-pill); background: var(--c-surface); color: var(--c-text); font: var(--fw-ui) var(--fs-ui)/var(--lh-ui) var(--ff-ui); text-align: left; box-shadow: inset 0 0 0 1px var(--c-line); transition: background-color var(--dur-base), box-shadow var(--dur-base); -webkit-tap-highlight-color: transparent; }
-.point .pi { flex: none; width: 24px; height: 24px; overflow: visible; }
-.point[aria-selected="true"] { background: var(--tone-gold); box-shadow: none; }
-@media (hover: hover) { .point:hover { box-shadow: inset 0 0 0 1.5px var(--c-accent); } }
-.points-lines { display: grid; margin-top: var(--s-3); padding-left: var(--s-3); border-left: 3px solid var(--c-accent); font-size: var(--fs-body); line-height: var(--lh-body); }
-.points-lines p { grid-area: 1 / 1; align-self: center; visibility: hidden; opacity: 0; translate: 0 6px; }
-.points-lines .on { visibility: visible; opacity: 1; translate: none; transition: opacity var(--dur-slide) var(--ease-out), translate var(--dur-slide) var(--ease-out); }
 .chips { display: flex; flex-wrap: wrap; gap: 10px; margin: var(--s-7) 0 36px; }
 .chips li { padding: 10px 18px; border-radius: var(--r-pill); background: var(--c-surface); font: var(--fw-ui) var(--fs-ui)/var(--lh-ui) var(--ff-ui); }
 /* Under the numbers panel: four flat tiles, words on top, the figure and its drawing at the bottom. */
@@ -858,8 +818,6 @@ html:has(.pd[open]) { background: color-mix(in srgb, var(--c-inverse) 42%, var(-
   .proof-num b { font-size: 30px; letter-spacing: -1px; }
   .proof-card .pi { width: 40px; height: 40px; margin: 0; }
 }
-.about-cta { display: flex; align-items: center; gap: var(--s-7); flex-wrap: wrap; }
-/* The four figures, under the About section. */
 
 /* ---------- claim help (jamm's pricing) ---------- */
 .help-head { position: relative; text-align: center; padding-bottom: var(--s-11); }
@@ -1068,8 +1026,6 @@ html.js .rv.in[data-rv="5"] { transition-delay: 0.4s; }
   .wa-logo svg { width: 30px; height: 30px; }
   .pt-tile { --k: 88px; padding: 0 var(--s-6); }
   .ch1-top { gap: var(--s-9); }
-  .ch1-tile { gap: var(--s-3); }
-  .ch1-art { width: 60px; height: 60px; }
   .ch3-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-9); } /* heading keeps to two lines */
   .ch3-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } /* three a row, nine at first */
   .ch3-wide { display: none; }
@@ -1099,8 +1055,6 @@ html.js .rv.in[data-rv="5"] { transition-delay: 0.4s; }
   .why-grid { grid-template-columns: 1fr 1fr; gap: 45px var(--s-8); }
   .ch1-top { grid-template-columns: 1fr; gap: var(--s-5); }
   .ch1-copy { padding-top: 0; }
-  .ch1-intro { margin-top: var(--s-8); }
-  .ch1-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ch3-top { grid-template-columns: 1fr; gap: var(--s-4); align-items: start; }
   .ch3-grid { gap: var(--s-3); margin-top: var(--s-7); }
   .ch3-card { gap: 10px; padding: 10px; border-radius: var(--r-lg); }
@@ -1109,8 +1063,6 @@ html.js .rv.in[data-rv="5"] { transition-delay: 0.4s; }
   .ch3-n { font-size: 28px; }
   .ch3-btn { height: 42px; }
   .ch3-btn::after { border-radius: var(--r-lg); }
-  .about { grid-template-columns: 1fr; gap: var(--s-9); }
-  .about-pics { max-width: 560px; }
   .help-grid { grid-template-columns: 1fr; }
   .help-guy { width: 170px; top: -70px; left: -10px; }
   .help-head .h2 { padding-left: 165px; text-align: left; }
@@ -1163,10 +1115,6 @@ html.js .rv.in[data-rv="5"] { transition-delay: 0.4s; }
   .lang-opt { min-width: 49px; height: 36px; }
   .sec.ch1-sec { padding-top: var(--s-6); }
   .nums-sec { padding-bottom: var(--s-6); }
-  .ch1-grid { gap: 10px; margin-top: var(--s-4); }
-  .ch1-tile { gap: 10px; min-height: 76px; padding: 10px 12px 10px 10px; border-radius: var(--r-md); }
-  .ch1-art { width: 48px; height: 48px; }
-  .ch1-n { font-size: 11px; }
   .ch-note { margin-top: var(--s-5); padding: 10px var(--s-5) 10px 10px; border-radius: var(--r-lg); }
   .ch-note-ico { width: 40px; height: 40px; }
   /* chapter 3 on phones: one slim row per section; the band becomes a square, the pill a plus */
@@ -1191,9 +1139,6 @@ html.js .rv.in[data-rv="5"] { transition-delay: 0.4s; }
   .pd-t { font-size: 26px; }
   .pd-list-2 { grid-template-columns: 1fr; }
   .pd-actions .btn { width: 100%; }
-  .about-pics { padding: 0 var(--s-7) var(--s-9) 0; }
-  .about-sticker { bottom: var(--s-10); padding: 11px 18px; }
-  .about-sticker b { font-size: 18px; }
   .help-head { padding-bottom: var(--s-9); }
   .help-head .h2 { padding-left: 90px; text-align: left; }
   .help-guy { width: 120px; top: -40px; left: -14px; }
@@ -1256,10 +1201,6 @@ html.js .rv.in[data-rv="5"] { transition-delay: 0.4s; }
   .more-grid li { font-size: var(--fs-caption); }
   .strip-item figcaption { gap: 5px; padding: 5px 8px; font-size: 11px; }
   .why-grid { grid-template-columns: 1fr; gap: var(--s-7); margin-top: 44px; }
-  .ch1-grid { gap: var(--s-2); }
-  .ch1-tile { gap: var(--s-2); padding: var(--s-2) 10px var(--s-2) var(--s-2); }
-  .ch1-tile { flex-direction: column; align-items: flex-start; }
-  .ch1-art { width: 42px; height: 42px; }
   .ch3-band { width: 54px; height: 54px; }
   .ch3-band .pi { width: 34px; height: 34px; }
   .pd-band { min-height: 92px; }
@@ -1271,7 +1212,6 @@ html.js .rv.in[data-rv="5"] { transition-delay: 0.4s; }
   .why-art { grid-row: span 2; width: 92px; height: 92px; margin: 0; transform: none; }
   .why-item .h3 { margin: var(--s-1) 0 6px; }
   .why-item .muted { font-size: var(--fs-body-sm); line-height: 1.5; }
-  .about-sticker { left: -4px; }
   .help-head .h2 { padding-left: 76px; }
   .help-guy { width: 100px; top: -30px; }
   .tabs { width: 100%; }
@@ -1297,7 +1237,7 @@ html.js .rv.in[data-rv="5"] { transition-delay: 0.4s; }
    places with fixed numbers: Devanagari marks above the top bar need room where a line clips its overflow. */
 html:lang(hi) .h1 .ln { padding-top: 0.08em; margin-top: -0.08em; }
 html:lang(hi) .details dt { letter-spacing: 0; font-size: var(--fs-ui); }
-html:lang(hi) .tile-name, html:lang(hi) .about-sticker b, html:lang(hi) .hero-tag b, html:lang(hi) .menu nav a { line-height: 1.3; }
+html:lang(hi) .tile-name, html:lang(hi) .hero-tag b, html:lang(hi) .menu nav a { line-height: 1.3; }
 html:lang(hi) .svc-card p { line-height: 1.55; }
 html:lang(hi) .help-cols li, html:lang(hi) .faq-a p { line-height: 1.7; }
 /* The Hindi claim-help heading is longer and wraps, so on wide screens it sits beside the shield (as English does below 1280px). */

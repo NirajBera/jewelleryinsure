@@ -29,7 +29,6 @@ export const site = {
 export const img = {
   hero: "/images/harsh-vora-hero.webp", // 1100 px wide
   harsh: "/images/harsh-vora.webp",
-  gold: "/images/gold-insurers.webp",
   banner: "/images/banner.webp",
 };
 
@@ -37,7 +36,6 @@ export const img = {
 export const navLinks = [
   { href: "#chapter-3", key: "cover" },
   { href: "#claims", key: "claims" },
-  { href: "#about", key: "about" },
   { href: "#faq", key: "faq" },
 ] as const;
 
@@ -80,21 +78,6 @@ export const covers: { id: CoverId; tone: Tone }[] = [
   { id: "fidelity", tone: "champagne" },
   { id: "artisan", tone: "gold" },
   { id: "cash", tone: "emerald" },
-];
-
-/* Illustrations the chapters use (components/Illus.tsx, artIllus). */
-export type ArtId = "showroom" | "courier" | "travel" | "fidelity" | "artisan" | "cash" | "vault" | "loupe" | "policy";
-
-/* Chapter 1: the eight places a jeweller's business needs attention. Words: chapter1.items, same order. */
-export const chapterOneArt: { art: ArtId; tone: Tone }[] = [
-  { art: "showroom", tone: "gold" },
-  { art: "vault", tone: "emerald" },
-  { art: "loupe", tone: "sage" },
-  { art: "travel", tone: "champagne" },
-  { art: "artisan", tone: "champagne" },
-  { art: "courier", tone: "sage" },
-  { art: "fidelity", tone: "emerald" },
-  { art: "cash", tone: "gold" },
 ];
 
 /* Chapter 3: the 20 sections of the Jewellers Block Policy, in the order of the client's brochure
@@ -178,10 +161,7 @@ export const resources: { doc: string; type: string; video?: string; icon: Polic
   { doc: "https://docs.google.com/spreadsheets/d/1mD42yGGBH0Gi8Df0hd7qbbeHH7Xz-aRjwBVZc2jNIOk/export?format=xlsx", type: "Excel", icon: "gear", tone: "sage" },
 ];
 
-/* Icons on the about section's chips. Words: `about.points` in the language files, same order. */
-export const pointIcons: PolicyIconId[] = ["briefcase", "diamond", "scale", "docs", "secure"];
-
-/* The four cards above chapter 1, under the numbers panel. Words: `about.proof` in the language files, same order. The client count
+/* The four cards above chapter 1, under the numbers panel. Words: `proof.items` in the language files, same order. The client count
    and the number of insurers come from the lists above, so they always agree. years: the figure is in years. */
 export const proof: { icon: PolicyIconId; tone: Tone; value: number; suffix?: string; years?: boolean }[] = [
   { icon: "medal", tone: "gold", value: 9, years: true },

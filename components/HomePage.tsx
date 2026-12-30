@@ -6,11 +6,10 @@ import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { content } from "@/lib/i18n";
 import { fill, langInfo, langs, type Lang } from "@/lib/lang";
-import { chapterFourArt, chapterOneArt, claims, img, partners, proof, resources, riskArt, sethjiTones, site, stats, telLink, waLink, yearsInTrade } from "@/lib/site";
+import { chapterFourArt, claims, img, partners, proof, resources, riskArt, sethjiTones, site, stats, telLink, waLink, yearsInTrade } from "@/lib/site";
 import { Nav, Wordmark } from "./Nav";
 import { Motion } from "./Motion";
 import { Btn } from "./Btn";
-import { Points } from "./Points";
 import { RollingNumber } from "./RollingNumber";
 import { Statements } from "./Statements";
 import { Faq } from "./Faq";
@@ -22,10 +21,7 @@ import { storyScenes } from "./StoryArt";
 import { ReviewCheck } from "./ReviewCheck";
 import { SecurityCheck } from "./SecurityCheck";
 import { EnvelopeGuy, PhoneGuy } from "./Characters";
-import { Arrow, BlobSpot, Diamond, Download, Play, WhatsApp, artIllus } from "./Illus";
-
-/* Sets the words between *stars* in the theme's gold. */
-const gold = (s: string) => s.split("*").map((w, i) => (i % 2 ? <b className="gold" key={i}>{w}</b> : w));
+import { Arrow, BlobSpot, Diamond, Download, Play, WhatsApp } from "./Illus";
 
 /* The two main insurers go in the top card; the others go in the logo row. */
 const mainPartners = partners.filter((p) => p.main);
@@ -130,14 +126,14 @@ export function HomePage({ lang }: { lang: Lang }) {
               ))}
             </ul>
           </div>
-          <ul className="container proof" aria-label={t.about.proofLabel}>
+          <ul className="container proof" aria-label={t.proof.label}>
             {proof.map((p, i) => (
               <li className={`proof-card tone-${p.tone}`} key={p.icon} data-rv={String(i + 1)}>
                 <div className="proof-txt">
-                  <p className="proof-name">{t.about.proof[i].name}</p>
-                  <p className="proof-sub">{t.about.proof[i].sub}</p>
+                  <p className="proof-name">{t.proof.items[i].name}</p>
+                  <p className="proof-sub">{t.proof.items[i].sub}</p>
                 </div>
-                <p className="proof-num"><b><RollingNumber value={p.value} suffix={p.suffix ?? ""} /></b>{p.years && <> {t.about.years}</>}</p>
+                <p className="proof-num"><b><RollingNumber value={p.value} suffix={p.suffix ?? ""} /></b>{p.years && <> {t.proof.years}</>}</p>
                 <PolicyIcon id={p.icon} />
               </li>
             ))}
@@ -145,7 +141,7 @@ export function HomePage({ lang }: { lang: Lang }) {
         </section>
 
         {/* ================= CHAPTER 1 (client storybook): why jewellers need specialist cover =================
-            The heading and story side by side, then the eight places a jeweller's stock needs looking after. */}
+            The heading beside the story and a dark note. */}
         <section className="sec ch1-sec" id="chapter-1" aria-labelledby="ch1-t">
           <div className="container">
             <div className="ch1-top">
@@ -159,18 +155,6 @@ export function HomePage({ lang }: { lang: Lang }) {
                 <p className="ch-note"><span className="ch-note-ico"><Diamond /></span><span>{t.chapter1.note}</span></p>
               </div>
             </div>
-            <p className="ch1-intro" data-rv>{t.chapter1.listIntro}</p>
-            <ul className="ch1-grid">
-              {chapterOneArt.map((a, i) => {
-                const Art = artIllus[a.art];
-                return (
-                  <li className={`ch1-tile tone-${a.tone}`} key={i} data-rv={String((i % 4) + 1)}>
-                    <Art className="ch1-art" />
-                    <span className="ch1-txt"><span className="ch1-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span><span className="ch1-name">{t.chapter1.items[i]}</span></span>
-                  </li>
-                );
-              })}
-            </ul>
           </div>
         </section>
 
@@ -392,27 +376,6 @@ export function HomePage({ lang }: { lang: Lang }) {
           </div>
         </section>
 
-        {/* ================= ABOUT ================= */}
-        <section className="sec about-sec" id="about" aria-labelledby="about-t">
-          <div className="container about">
-            <div className="about-pics" data-rv>
-              <figure className="about-main"><img src={img.harsh} alt={t.about.mainAlt} width={640} height={640} loading="lazy" decoding="sync" /></figure>
-              <figure className="about-sub"><img src={img.gold} alt={t.about.subAlt} width={879} height={867} loading="lazy" decoding="sync" /></figure>
-              <p className="about-sticker"><b>{t.ui.agent}</b><span>{t.about.role}</span></p>
-            </div>
-            <div className="about-txt" data-rv="2">
-              <p className="kicker"><Diamond />{t.about.kicker}</p>
-              <h2 className="h2" id="about-t">{t.about.title}</h2>
-              {t.about.body.map((s, i) => <p className={i ? "about-p" : "p-lg"} key={i}>{gold(s)}</p>)}
-              <Points items={t.about.points} label={t.about.pointsLabel} />
-              <div className="about-cta">
-                <Btn href="#contact" label={t.about.talk} hover={t.ui.itsFree} />
-                <a className="link-arrow" href={telLink}>{site.phoneLabel} <Arrow /></a>
-              </div>
-            </div>
-          </div>
-        </section>
-
         {/* ================= STATEMENTS (jamm's quote slider) ================= */}
         <section className="sec quote-sec" aria-label={t.statements.label}>
           <div className="container"><Statements text={t.statements} /></div>
@@ -469,7 +432,7 @@ export function HomePage({ lang }: { lang: Lang }) {
           <div className="foot">
             <Wordmark light label={t.ui.toTop} />
             <nav aria-label={t.ui.footerNav}>
-              <a href="#chapter-3">{t.ui.nav.cover}</a><a href="#claims">{t.ui.nav.claims}</a><a href="#about">{t.ui.nav.about}</a><a href="#faq">{t.ui.nav.faq}</a><a href="#contact">{t.ui.nav.contact}</a>
+              <a href="#chapter-3">{t.ui.nav.cover}</a><a href="#claims">{t.ui.nav.claims}</a><a href="#faq">{t.ui.nav.faq}</a><a href="#contact">{t.ui.nav.contact}</a>
               {site.social.map((s) => <a key={s.name} href={s.url} target="_blank" rel="noopener">{s.name}</a>)}
             </nav>
           </div>

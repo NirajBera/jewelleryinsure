@@ -10,9 +10,9 @@ import { Btn } from "@/components/Btn";
 import { LangSwitch, Wordmark } from "@/components/Nav";
 import { RollingNumber } from "@/components/RollingNumber";
 import { RingBuddy, GoldBar, ShieldGuy, EnvelopeGuy, PhoneGuy } from "@/components/Characters";
-import { Arrow, Check, Chevron, Cross, Diamond, WhatsApp, artIllus, coverIllus, stepIllus, whyIllus } from "@/components/Illus";
+import { Arrow, Check, Chevron, Cross, Diamond, WhatsApp, coverIllus, stepIllus, whyIllus } from "@/components/Illus";
 import { PartnerLogo, PartnerMarquee } from "@/components/PartnerLogo";
-import { chapterOneArt, covers, img, partners, stats, steps, why, yearsInTrade } from "@/lib/site";
+import { covers, img, partners, stats, steps, why, yearsInTrade } from "@/lib/site";
 import { en } from "@/lib/content/en";
 import { hi } from "@/lib/content/hi";
 import { fill } from "@/lib/lang";
@@ -436,19 +436,8 @@ export default function DesignSystem() {
               </div>
             </div>
 
-            <h3 className={s.h3}>Chapter pieces (storybook chapters 1 and 2)</h3>
+            <h3 className={s.h3}>Chapter note (storybook chapter 1)</h3>
             <p className="ch-note" style={{ maxWidth: 640 }}><span className="ch-note-ico"><Diamond /></span><span>{en.chapter1.note}</span></p>
-            <ul className={`ch1-grid ${s.chDemo}`}>
-              {chapterOneArt.slice(0, 4).map((a, i) => {
-                const Art = artIllus[a.art];
-                return (
-                  <li key={i} className={`ch1-tile tone-${a.tone}`}>
-                    <Art className="ch1-art" />
-                    <span className="ch1-txt"><span className="ch1-n">{String(i + 1).padStart(2, "0")}</span><span className="ch1-name">{en.chapter1.items[i]}</span></span>
-                  </li>
-                );
-              })}
-            </ul>
 
             <h3 className={s.h3}>Language switch</h3>
             <div className={s.row}>

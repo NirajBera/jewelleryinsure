@@ -23,7 +23,7 @@ export const en: Content = {
     footerNav: "Footer",
     openMenu: "Open menu",
     closeMenu: "Close menu",
-    nav: { cover: "Cover", claims: "Claims", claimHelp: "Claim help", about: "About", faq: "FAQ", contact: "Contact" },
+    nav: { cover: "Cover", claims: "Claims", claimHelp: "Claim help", faq: "FAQ", contact: "Contact" },
     quote: "Get a quote",
     quoteHover: "Talk to Harsh",
     callPhone: "Call {phone}",
@@ -63,8 +63,6 @@ export const en: Content = {
     lead: "Jewellery is a business where significant wealth is held in gold, diamonds and precious ornaments. Unlike ordinary businesses, jewellers face specialised risks involving theft, robbery, fire, transportation and handling of valuable stock.",
     body: "Understanding these risks, Harsh Vora made jewellery insurance his main specialisation.",
     note: "Ordinary business insurance may not address every jewellery exposure. Harsh Vora Jewellery Insurance specialises in this field.",
-    listIntro: "Your business works hard in many places. Each needs attention:",
-    items: ["Showroom stock", "Burglary & robbery", "Customer theft", "Travelling stock", "Karigars & job workers", "Angadia transport", "Employee dishonesty", "Cash protection"],
   },
 
   chapter2: {
@@ -409,30 +407,11 @@ export const en: Content = {
     ],
   },
 
-  about: {
-    kicker: "Meet your agent",
-    title: "Harsh knows the jewellery trade.",
-    // *stars* mark the words set in gold
-    body: [
-      "Harsh Vora is a jewellery insurance specialist based in *Rajkot, Gujarat*. With over *24 years of experience* in jewellery insurance and practical jewellery business exposure, he helps jewellers understand insurance requirements, documentation, safety, claim support and policy guidance.",
-      "His family has been in the jewellery business for over *40 years*. He personally conducted travelling stock business across Uttar Pradesh and Bihar for 9 years, giving him a unique, practical understanding of jewellery manufacturing, retail, wholesale and travelling stock.",
-      "With more than *2,000 claim cases* successfully supported, Harsh Vora brings practical, on-ground experience that no theoretical advisor can match.",
-    ],
-    pointsLabel: "What Harsh brings",
-    points: [
-      { name: "Practical Jewellery Business Experience", sub: "9 years of personal travelling stock experience across UP and Bihar" },
-      { name: "Jewellery Insurance Focus", sub: "Exclusively focused on jewellers stock policy for 24+ years" },
-      { name: "Claim-Time Guidance", sub: "Hands-on support at police stations, accounts offices and courts" },
-      { name: "Documentation Support", sub: "Complete affidavit, voucher and checklist support for your business" },
-      { name: "Security & Safety Awareness", sub: "Comprehensive security audits and safety requirement checklists" },
-    ],
-    talk: "Talk to Harsh",
-    role: "CEO, Jewellery Insure",
-    mainAlt: "Harsh Vora, CEO of Jewellery Insure, in his office",
-    subAlt: "Gold jewellery protected by cupped hands, with the IFFCO-TOKIO and ICICI Lombard logos",
+  /* The four cards under the numbers panel. */
+  proof: {
     years: "Years",
-    proofLabel: "Clubs, clients and insurers",
-    proof: [
+    label: "Clubs, clients and insurers",
+    items: [
       { name: "CEO Club", sub: "ICICI Lombard & IFFCO-TOKIO" },
       { name: "Platinum Club", sub: "IndusInd General Insurance" },
       { name: "Clients", sub: "Pan India Network" },
@@ -560,7 +539,7 @@ export const en: Content = {
     needs: ["New Jewellery Insurance", "Renewal", "Claim Guidance", "Documentation Help", "Security Checklist", "Exhibition Insurance", "Other"],
     covers: "Types of insurance",
     pickAny: "pick any",
-    policies: ["Jewellers Block Policy", "Exhibition Insurance", "Public Liability Insurance", "Workmen Compensation Cover", "D&O Liability Policy", "CGL Policy"],
+    policies: ["Jewellers Block Policy", "D&O Insurance", "CGL Insurance", "Worker Insurance", "Public Liability", "Professional Indemnity", "Fire Insurance", "Exhibition Insurance", "Temple Insurance", "Cyber Crime"],
     more: "Anything else?",
     morePh: "Approximate stock value, number of branches, how you send parcels...",
     send: "Send on WhatsApp",

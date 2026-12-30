@@ -31,7 +31,7 @@ export type Content = {
     footerNav: string;
     openMenu: string;
     closeMenu: string;
-    nav: { cover: string; claims: string; claimHelp: string; about: string; faq: string; contact: string };
+    nav: { cover: string; claims: string; claimHelp: string; faq: string; contact: string };
     quote: string; // nav button
     quoteHover: string;
     callPhone: string; // {phone}
@@ -47,7 +47,7 @@ export type Content = {
   };
   hero: { line1: string; line2: string; sub: string; quote: string; wa: string; photoAlt: string; tag: string /* {years} */ };
   partners: { kicker: string; title: string; sub: string; mainLabel: string; moreLabel: string }; // chapter 6 of the storybook
-  chapter1: { kicker: string; title: string; lead: string; body: string; note: string; listIntro: string; items: string[] /* 8, in the order of chapterOneArt */ };
+  chapter1: { kicker: string; title: string; lead: string; body: string; note: string; };
   chapter2: { kicker: string; title: string; lead: string; body: string; note: string };
   chapter3: {
     kicker: string;
@@ -105,7 +105,7 @@ export type Content = {
   covers: Record<CoverId, { name: string; short: string; text: string }>;
   claims: { title: string; sub: string; caption: string /* {name} {city} */; alt: string /* {name} {city} */; helpLink: string; cities: Record<string, string> };
   why: { title: string; sub: string; items: Item[] /* 8 */ };
-  about: { kicker: string; title: string; body: string[]; pointsLabel: string; points: { name: string; sub: string }[]; talk: string; role: string; mainAlt: string; subAlt: string; proofLabel: string; years: string; proof: { name: string; sub: string }[] }; // proof: in the order of `proof` in lib/site.ts, which gives the figure in front of the name
+  proof: { label: string; years: string; items: { name: string; sub: string }[] }; // the cards under the numbers panel, in the order of `proof` in lib/site.ts, which gives the figures
   stats: { label: string; items: { name: string; sub: string }[] }; // items in the order of `stats` in lib/site.ts
   help: {
     title: string;
